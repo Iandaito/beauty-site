@@ -1,11 +1,9 @@
 import './App.css'
 import { useState } from "react";
-import lotionImage from "./assets/lotion.jpg";
-import serumImage from "./assets/serum.jpg";
-import latexImage from "./assets/latex.jpg";
+
 import { Link } from "react-router-dom";
 
-function App() {
+function App({cart,setCart, products}) {
 
 const [searchText, setSearchText] = useState("")
 const [selectedCategory, setSelectedCategory] = useState("すべて")
@@ -14,21 +12,11 @@ const [sortType, setSortType ] = useState("標準")
 const [selectedProduct, setSelectedProduct ] = useState(null)
 const [isSearchOpen, setIsSearchOpen ] = useState(false)
 const [showProducts, setShowProducts] = useState(false)
-const [cart,setCart] = useState([])
 
 
 
-const products = [
-  { id: 1, name: "化粧水", price: 1500, category: "化粧水", description: "普通の化粧水よりも肌のコンディションを整えることを重視した化粧水",
-    image: lotionImage
-  },
-  { id: 2, name: "美容液", price: 3000, category: "美容液", description: "普通の化粧水よりも肌のコンディションを整えることを重視した化粧水",
-    image: serumImage
-  },
-  { id: 3, name: "乳液", price: 2000, category: "乳液",description: "普通の化粧水よりも肌のコンディションを整えることを重視した化粧水",
-    image: latexImage
-  },
-]
+
+
 
 const toggleFavorites = (productId)=>{
   if(favorites.includes(productId)){
@@ -43,28 +31,22 @@ const toggleFavorites = (productId)=>{
 }
 
 const toggleCart =(productId)=>{
-  if(cart.includes(productId)){
-    setCart(
-      cart.filter(id => id !== productId)
-    )
-  }else{
-    setCart([...cart,productId])
-  }
-}
-
-const changeQuantity = (productId,amount)=>{
-
-    setCart(
-      cart.map((item)=>
-        item.id === productId
-        ?{...item,
-          quantity: Math.max(1,item.quantity +amount
-         }
-        : item
-    )
+    const exists=cart.some(
+      (item)=> item.id === productId
     );
-  };
-
+      if(exists){
+        setCart( 
+          cart.filter(
+          (item)=> item.id !==productId
+        )
+      );
+      }else{
+        setCart([...cart,{
+          id:productId,
+          quantity:1
+        }])
+      }
+};
 
 
 return (
@@ -175,7 +157,7 @@ return (
         </div>
 
         <p>{product.name}</p>
-        <p>{product.price}円</p><button className=""{()=>changeQuantity(item.id,1)}>+</button>
+        <p>{product.price}円</p>
 
 
         <button 
