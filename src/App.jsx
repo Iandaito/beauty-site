@@ -152,7 +152,7 @@ return (
         <button className="favorites-button" onClick ={() => toggleFavorites(product.id)}>{favorites.includes(product.id)? "❤":"♡"}</button>
         <button className="cart-button" onClick ={() => toggleCart(product.id)}
           >
-          {cart.includes(product.id)? "🛒から外す":"🛒に入れる"}
+          {cart.some((item)=>item.id === product.id)? "🛒から外す":"🛒に入れる"}
           </button>
         </div>
 

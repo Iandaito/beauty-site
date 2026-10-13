@@ -4,8 +4,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import App from "./App.jsx";
 
 
-import "./pages/Cart.css";
+
 import Cart from "./pages/Cart.jsx";
+import './index.css';
 
 import lotionImage from "./assets/lotion.jpg";
 import serumImage from "./assets/serum.jpg";
@@ -57,7 +58,7 @@ function Main(){
                 />
 
                 <Route
-                    path="/cart"
+                    path="/Cart"
                     element={<Cart 
                       cart={cart}
                       setCart={setCart}

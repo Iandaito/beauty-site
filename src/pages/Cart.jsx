@@ -1,10 +1,16 @@
 import "./Cart.css";
 import {Link} from "react-router-dom";
+import {useState} from "react"
 
 
 
 
 function Cart({cart,setCart,products}){
+
+const [favorites, setFavorites] = useState([])
+const [selectedProduct, setSelectedProduct] = useState(null)
+
+
     const changeQuantity = (productId, amount)=>{
         setCart(
             cart.map((item) =>
@@ -21,6 +27,19 @@ function Cart({cart,setCart,products}){
     setCart(
         cart.filter((item) => item.id !== productId)
     );
+};
+
+
+const toggleFavorites = (productId)=>{
+  if(favorites.includes(productId)){
+   setFavorites(
+    favorites.filter(id =>id !== productId)
+    
+   )
+  }else{
+    setFavorites([...favorites, productId])
+  }
+
 };
     return(
         <div>
@@ -40,13 +59,25 @@ function Cart({cart,setCart,products}){
                     (product)=> product.id === item.id
                 );
            return(
-            <div className="cart-list"
+            <div className="product-card"
                  key={item.id}            
             >
-
+                <div className="image-area">
+                <img className="product-image" src={product.image}  alt={product.name}/>
+                <button className="favorites-button" onClick={()=>toggleFavorites(product.id)}>{favorites.includes(product.id)? "❤":"♡"}</button>
+                </div>
                 <p>{product.name}</p>
                 <p>{product.price}円</p>
-                <p>数量{item.quantity}</p>
+                <button 
+                    onClick={()=>setSelectedProduct(selectedProduct?.id === product.id ? null: product)}>
+                        詳細を見る
+                </button>
+
+                <div className={`product-detail ${selectedProduct?.id === product.id ? "show" : ""}`}>
+                    <p>{product.description}</p>
+                </div>
+
+                <p>数量：{item.quantity}</p>
                 <button className="" onClick={()=>changeQuantity(item.id,1)}>
                     +
                 </button>
