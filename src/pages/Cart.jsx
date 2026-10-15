@@ -5,10 +5,12 @@ import {useState} from "react"
 
 
 
-function Cart({cart,setCart,products}){
+function Cart({cart,setCart,products,favorites,setFavorites}){
 
-const [favorites, setFavorites] = useState([])
+
 const [selectedProduct, setSelectedProduct] = useState(null)
+
+
 
 
     const changeQuantity = (productId, amount)=>{
@@ -41,6 +43,15 @@ const toggleFavorites = (productId)=>{
   }
 
 };
+
+    
+        const total = cart.reduce((sum,item) =>{
+            const product = products.find(
+                (product) => product.id === item.id
+            );
+            return sum + product.price*item.quantity;
+        },0);
+    
     return(
         <div>
             <h1>
@@ -54,12 +65,17 @@ const toggleFavorites = (productId)=>{
                 </Link>
             </div>
 
+            <h2>小計：{total}円</h2>
+
+
             {cart.map((item)=>{
                 const product =products.find(
                     (product)=> product.id === item.id
                 );
+                
+
            return(
-            <div className="product-card"
+            <div className="cartProduct-card"
                  key={item.id}            
             >
                 <div className="image-area">
@@ -68,6 +84,7 @@ const toggleFavorites = (productId)=>{
                 </div>
                 <p>{product.name}</p>
                 <p>{product.price}円</p>
+                
                 <button 
                     onClick={()=>setSelectedProduct(selectedProduct?.id === product.id ? null: product)}>
                         詳細を見る
@@ -87,6 +104,9 @@ const toggleFavorites = (productId)=>{
                 <button className="" onClick={()=>deleteCartItem(item.id)}>
                     削除
                 </button>
+
+                
+                
             </div>
            );
             })}
@@ -95,6 +115,8 @@ const toggleFavorites = (productId)=>{
 
 
     );
+
+
      
 }
 

@@ -6,6 +6,7 @@ import App from "./App.jsx";
 
 
 import Cart from "./pages/Cart.jsx";
+import Checkout from "./pages/Checkout.jsx";
 import './index.css';
 
 import lotionImage from "./assets/lotion.jpg";
@@ -65,7 +66,15 @@ function Main(){
                       products={products}
                     />
                   }
+
+                
                 />
+              
+
+                <Route
+                  path="/Checkout"
+                  element={<Checkout/>}
+                  />
             
             </Routes>
             </BrowserRouter>
