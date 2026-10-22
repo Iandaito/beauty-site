@@ -16,6 +16,7 @@ import latexImage from "./assets/latex.jpg";
 
 function Main(){
     const[cart,setCart]= useState([]);
+    const[favorites,setFavorites]=useState([]);
 
     const products = [
     {
@@ -42,6 +43,8 @@ function Main(){
       description: "乳液の説明",
       image: latexImage
     }
+
+    
   ];
 
     return(
@@ -59,11 +62,13 @@ function Main(){
                 />
 
                 <Route
-                    path="/Cart"
+                    path="/cart"
                     element={<Cart 
                       cart={cart}
                       setCart={setCart}
                       products={products}
+                      favorites={favorites}
+                      setFavorites={setFavorites}
                     />
                   }
 
@@ -72,9 +77,15 @@ function Main(){
               
 
                 <Route
-                  path="/Checkout"
-                  element={<Checkout/>}
+                  path="/checkout"
+                  element={<Checkout
+                    cart={cart}
+                    setCart={setCart}
+                    products={products}
+                  /> }
+
                   />
+                  
             
             </Routes>
             </BrowserRouter>

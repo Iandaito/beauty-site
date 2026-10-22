@@ -51,6 +51,10 @@ const toggleFavorites = (productId)=>{
             );
             return sum + product.price*item.quantity;
         },0);
+            
+        const totalQuantity =cart.reduce((sum,item)=>{
+        return sum + item.quantity;
+    },0);
     
     return(
         <div>
@@ -66,12 +70,20 @@ const toggleFavorites = (productId)=>{
             </div>
 
             <h2>小計：{total}円</h2>
-
+            <div>
+                <Link
+                    to ="/checkout"
+                    className="checkoutlink">
+                        レジに進む {totalQuantity}個の商品  (税込み)
+ 
+                </Link>
+            </div>
 
             {cart.map((item)=>{
                 const product =products.find(
                     (product)=> product.id === item.id
                 );
+                
                 
 
            return(
@@ -108,6 +120,8 @@ const toggleFavorites = (productId)=>{
                 
                 
             </div>
+
+
            );
             })}
         </div>
