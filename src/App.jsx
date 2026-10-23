@@ -3,11 +3,10 @@ import { useState } from "react";
 
 import { Link } from "react-router-dom";
 
-function App({cart,setCart, products}) {
+function App({cart,setCart, products,favorites,setFavorites}) {
 
 const [searchText, setSearchText] = useState("")
 const [selectedCategory, setSelectedCategory] = useState("すべて")
-const [favorites, setFavorites] = useState([])
 const [sortType, setSortType ] = useState("標準")
 const [selectedProduct, setSelectedProduct ] = useState(null)
 const [isSearchOpen, setIsSearchOpen ] = useState(false)

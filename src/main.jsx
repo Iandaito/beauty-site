@@ -44,6 +44,8 @@ function Main(){
       image: latexImage
     }
 
+
+
     
   ];
 
@@ -57,6 +59,8 @@ function Main(){
                       cart={cart}
                       setCart={setCart}
                       products={products}
+                      favorites={favorites}
+                      setFavorites={setFavorites}
                     />
                   }
                 />
