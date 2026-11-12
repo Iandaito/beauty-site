@@ -139,6 +139,7 @@ const createPayment = async () =>{
             <p>{product.name}</p>
             <p>{product.price}円</p>
             <p>×{item.quantity}</p>
+            <p>{product.stock}</p>
         </div>);})}
 
         <div className="totalcost">

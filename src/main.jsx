@@ -1,4 +1,4 @@
-import { StrictMode,useState } from "react";
+import { StrictMode,useState,useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
@@ -17,37 +17,53 @@ import latexImage from "./assets/latex.jpg";
 function Main(){
     const[cart,setCart]= useState([]);
     const[favorites,setFavorites]=useState([]);
-
-    const products = [
-    {
-      id: 1,
-      name: "化粧水",
-      price: 1500,
-      category: "化粧水",
-      description: "普通の化粧水よりも肌のコンディションを整えることを重視した化粧水",
-      image: lotionImage
-    },
-    {
-      id: 2,
-      name: "美容液",
-      price: 3000,
-      category: "美容液",
-      description: "美容液の説明",
-      image: serumImage
-    },
-    {
-      id: 3,
-      name: "乳液",
-      price: 2000,
-      category: "乳液",
-      description: "乳液の説明",
-      image: latexImage
-    }
+    const[products,setProducts]=useState([]);
 
 
 
-    
-  ];
+      useEffect(()=>{
+      fetch("http://localhost:8080/api/products")
+        .then((response)=>{
+          
+          if(!response.ok){
+            throw new Error("商品情報を取得できませんでした");
+          }
+          return response.json();
+        })
+
+        .then((data)=>{
+          const productsWithImages=data.map((product)=>({
+            ...product,
+
+            image:
+              product.id === 1 ? lotionImage:
+              product.id === 2 ? serumImage:
+              product.id === 3 ? latexImage:
+              null,
+
+            category:
+              product.id === 1 ? "化粧水":
+              product.id === 2 ? "美容液":
+              product.id === 3 ? "乳液":
+              null,
+
+            description:
+              product.id === 1 ? "普通の化粧水よりも肌のコンディションを整えることを重視した化粧水":
+              product.id === 2 ? "普通の美容液よりも肌のコンディションを整えることを重視した美容液":
+              product.id === 3 ? "普通の美容液よりも肌のコンディションを整えることを重視した美容液":
+              null
+
+              
+          }));
+
+          setProducts(productsWithImages);
+          
+        })
+
+        .catch((error)=>{
+          console.error("商品エラー：",error);
+        });
+    },[]);
 
     return(
     

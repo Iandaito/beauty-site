@@ -96,6 +96,7 @@ const toggleFavorites = (productId)=>{
                 </div>
                 <p>{product.name}</p>
                 <p>{product.price}円</p>
+                <p>{product.stock}</p>
                 
                 <button 
                     onClick={()=>setSelectedProduct(selectedProduct?.id === product.id ? null: product)}>

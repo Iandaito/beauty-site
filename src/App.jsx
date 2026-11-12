@@ -157,6 +157,7 @@ return (
 
         <p>{product.name}</p>
         <p>{product.price}円</p>
+        <p>{product.stock}</p>
 
 
         <button 
