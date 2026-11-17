@@ -1,0 +1,107 @@
+
+
+
+.order-history {
+
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  
+}
+
+.home-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  text-decoration: none;
+}
+
+.order-card {
+  border: 1px solid #ddd;
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 24px;
+  background: white;
+
+  opacity: 0;
+  transform: translateY(30px);
+
+  animation: fadeUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to{
+    opacity:1;
+    translate: translateY(0);
+  }
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.order-header h2 {
+  margin: 0;
+}
+
+.order-status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.order-status.paid {
+  background: #e6f7ea;
+}
+
+.order-status.pending {
+  background: #fff4cc;
+}
+
+.order-status.failed {
+  background: #fde8e8;
+}
+
+.order-info {
+  margin-top: 15px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.order-items {
+  margin-top: 15px;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 12px 0;
+
+  border-bottom: 1px solid #eee;
+}
+
+.order-item p {
+  margin: 5px 0;
+}
+
+.subtotal {
+  font-weight: bold;
+}
+
+.order-total {
+  text-align: right;
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+.order-total strong {
+  margin-left: 10px;
+}

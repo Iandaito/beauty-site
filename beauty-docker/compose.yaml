@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:18
+    container_name: beauty-postgres
+    environment:
+      POSTGRES_DB: beautysite
+      POSTGRES_USER: beautyuser
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres18_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U beautyuser -d beautysite"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: C:/pleiades/2026-03/workspace/Beautysite
+      dockerfile: Dockerfile
+    image: beautysite-backend:latest
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/beautysite
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:5173:5173"
+    environment:
+      VITE_STRIPE_PUBLISHABLE_KEY: pk_test_51UVZFiA9CCAfjqsSZOJcGD283q3dDNp6pyR7hvFPgqLLD0qQVG0GD5y57D5lPE74wpBwTH5P2c4zSc8ByC5c4NtU00bRGIHcSl
+    depends_on:
+      - backend
+
+volumes:
+  postgres18_data:

@@ -2,7 +2,7 @@ import {useEffect, useState} from "react";
 import {stripePromise} from "../Stripe.js";
 import {Link} from "react-router-dom"
 
-function PaymentResult(){
+function PaymentResult({setCart}){
 
     const [message, setMessage]=useState("決済結果を確認しています...");
 
@@ -40,6 +40,7 @@ function PaymentResult(){
 
         if(paymentIntent.status==="succeeded"){
             setMessage("決済が完了しました");
+            setCart([]);
         }else if (paymentIntent.status ==="processing"){
             setMessage("決済処理中です...")
         }else{
@@ -47,7 +48,7 @@ function PaymentResult(){
         }
     };
         checkPayment();
-    },[]);
+    },[setCart]);
 
     return(
          <div>
@@ -56,6 +57,9 @@ function PaymentResult(){
             <Link
             to="/">商品ページへ戻る
             </Link>
+
+            <p>注文履歴に関しては登録いただいたメールもしくはホームページからご確認いただけます。</p>
+
          </div>
 
 

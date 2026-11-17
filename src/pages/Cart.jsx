@@ -14,15 +14,26 @@ const [selectedProduct, setSelectedProduct] = useState(null)
 
 
     const changeQuantity = (productId, amount)=>{
+
+        const product = products.find(
+            (product)=> product.id === productId);
+
+        if(!product){
+            return;
+        }    
+
         setCart(
             cart.map((item) =>
                 item.id === productId
                     ?{
                         ...item,
-                        quantity: Math.max(1, item.quantity + amount)
+                        quantity: 
+                        Math.min(product.stock,
+                        Math.max(1, item.quantity + amount)
+                        )
                     }
                     :item
-        ))
+        ));
     };
 
     const deleteCartItem = (productId) => {
@@ -96,7 +107,7 @@ const toggleFavorites = (productId)=>{
                 </div>
                 <p>{product.name}</p>
                 <p>{product.price}円</p>
-                <p>{product.stock}</p>
+                <p>残り{product.stock}個</p>
                 
                 <button 
                     onClick={()=>setSelectedProduct(selectedProduct?.id === product.id ? null: product)}>
@@ -108,7 +119,9 @@ const toggleFavorites = (productId)=>{
                 </div>
 
                 <p>数量：{item.quantity}</p>
-                <button className="" onClick={()=>changeQuantity(item.id,1)}>
+                <button className="" 
+                onClick={()=>changeQuantity(item.id,1)}
+                disabled={item.quantity >= product.stock}>
                     +
                 </button>
                 <button className="" onClick={()=>changeQuantity(item.id,-1)}>

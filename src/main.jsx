@@ -8,6 +8,7 @@ import Cart from "./pages/Cart.jsx";
 import Checkout from "./pages/Checkout.jsx";
 import PaymentResult from "./pages/PaymentResult";
 import './index.css';
+import OrderHistory from "./pages/OrderHistory.jsx";
 
 import lotionImage from "./assets/lotion.jpg";
 import serumImage from "./assets/serum.jpg";
@@ -108,8 +109,15 @@ function Main(){
                   
                 <Route
                   path="/payment-result"
-                  element={<PaymentResult />}
+                  element={<PaymentResult
+                    setCart = {setCart}
+                    />}
                   />
+
+                <Route
+                  path="/orders"
+                  element={<OrderHistory/>}
+                />
             
             </Routes>
             </BrowserRouter>

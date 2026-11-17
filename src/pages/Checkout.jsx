@@ -46,7 +46,8 @@ const createPayment = async () =>{
             "Content-Type":"application/json"
         },
         body: JSON.stringify({
-            items: cart
+            items: cart,
+            email:mailaddress
         })
        }
     );
@@ -139,7 +140,7 @@ const createPayment = async () =>{
             <p>{product.name}</p>
             <p>{product.price}円</p>
             <p>×{item.quantity}</p>
-            <p>{product.stock}</p>
+            <p>残り{product.stock}個</p>
         </div>);})}
 
         <div className="totalcost">

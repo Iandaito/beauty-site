@@ -107,6 +107,12 @@ return (
       🛒一覧
     
     </Link>
+
+    <Link
+      to="/orders"
+      className="selected-box">
+        注文履歴📝
+      </Link>
   </div>
 
    
@@ -157,8 +163,7 @@ return (
 
         <p>{product.name}</p>
         <p>{product.price}円</p>
-        <p>{product.stock}</p>
-
+        <p>残り{product.stock}個</p>
 
         <button 
         onClick={() =>setSelectedProduct(selectedProduct?.id ===product.id ? null : product)}>詳細を見る</button>
