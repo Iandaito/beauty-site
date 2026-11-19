@@ -9,10 +9,12 @@ import Checkout from "./pages/Checkout.jsx";
 import PaymentResult from "./pages/PaymentResult";
 import './index.css';
 import OrderHistory from "./pages/OrderHistory.jsx";
+import AdminProducts from "./pages/AdminProducts.jsx";
 
 import lotionImage from "./assets/lotion.jpg";
 import serumImage from "./assets/serum.jpg";
 import latexImage from "./assets/latex.jpg";
+import AdminLogin from "./pages/AdminLogin.jsx";
 
 
 function Main(){
@@ -119,7 +121,18 @@ function Main(){
                   element={<OrderHistory/>}
                 />
             
+                <Route
+                  path="/admin/products"
+                  element={<AdminProducts />}
+                  />
+                <Route
+                  path="/admin/login"
+                  element={<AdminLogin/>}
+                  />
+
             </Routes>
+
+                
             </BrowserRouter>
     
     );

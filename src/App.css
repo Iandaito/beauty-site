@@ -17,10 +17,9 @@
 
 
 .product-card:hover{
-  transform:translateY(-1px);
+  transform:translateY(-15px);
   position:relative;
   background: white;
-  padding: 40px 20px;
   border-radius: 20px;
   box-shadow: 0 5px 20px rgba(0,0,0,0.1);
 }
@@ -169,5 +168,23 @@
 }
 
 
+.contact-section{
+  margin-top:60px;
+  padding: 30px;
+  text-align: center;
+  border-top:1px solid #ddd;
+  margin: 60px 20px;
+}
 
+.contact-section h2{
+  margin-bottom: 15px;
+}
 
+.contact-section p{
+  margin-bottom: 15px;
+}
+
+.contact-section a{
+  text-decoration: none;
+  font-weight: bold;
+}

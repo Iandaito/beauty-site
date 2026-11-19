@@ -47,7 +47,9 @@ const createPayment = async () =>{
         },
         body: JSON.stringify({
             items: cart,
-            email:mailaddress
+            email:mailaddress,
+            address:address,
+            name:name
         })
        }
     );

@@ -181,8 +181,24 @@ return (
     ))}
 
 
+    
+
   </div>
      
+    <section className="contact-section">
+      <h2>お問い合わせ先</h2>
+
+      <p>
+        商品やご注文についてのお問い合わせは、
+        下記のメールアドレスまでお願いいたします。
+      </p>
+
+      <a href="mailto:konohasakuyahhime@gmail.com">
+          konohasakuyahhime@gmail.com
+      </a>
+
+    </section>
+
   </div>
 );
 }
