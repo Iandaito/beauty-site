@@ -1,228 +1,467 @@
-.app{
-  position: relative;
+/*
+  チェックアウトページ（Checkout.jsx / StripePaymentForm.jsx）専用のスタイル。
+  import した CSS はすべてのページに効くため、クラス名はこのページ専用にし、
+  .checkout-page で範囲を絞っています。色はトップ・カートと同じ桜色の配色です。
+*/
+.checkout-page{
+  --sakura: #d98ca0;
+  --sakura-deep: #c06f86;
+  --sakura-light: #f3d5dc;
+  --sakura-pale: #fbeff2;
+  --sumi: #3a3236;
+  --text-soft: #8a7f84;
+  --line: #eee4e6;
+  --danger: #c0392b;
+  --mincho: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+
+  /* #root が縦並びの flex なので、幅を指定しないと中身の幅まで縮んでしまう */
+  width: 100%;
   max-width: 1000px;
   margin: 0 auto;
-  padding: 40px 20px;
-  box-sizing:border-box;
+  padding: 24px 20px 64px;
+  box-sizing: border-box;
+  text-align: left;
+  color: var(--sumi);
 }
 
-.hero{
+.checkout-page *,
+.checkout-page *::before,
+.checkout-page *::after{
+  box-sizing: border-box;
+}
+
+
+/* ===== 見出し ===== */
+.checkout-page .checkout-header{
+  position: relative;
+  padding: 24px 0 36px;
   text-align: center;
+  animation: checkout-fade-up 0.8s ease both;
 }
 
-.title{
-  font-size: 40px;
-  letter-spacing: 2px;
+.checkout-page .checkout-back{
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--sumi);
+  font-size: 13px;
+  text-decoration: none;
+  transition: border-color 0.2s;
 }
 
-
-.cartProduct-card{
-  position:relative;
-  background: white;
-  padding: 40px 20px;
-  border-radius: 20px;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-  width: 280px;
-  text-align: center;
-  margin: 20px auto;
-}
-.cartProduct-card:hover{
-  transform:translateY(-20px);
+.checkout-page .checkout-back:hover{
+  border-color: var(--sakura);
 }
 
-.controls{
+.checkout-page .checkout-ornament{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 28px 0 12px;
+}
+
+.checkout-page .checkout-ornament-line{
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--sakura));
+}
+
+.checkout-page .checkout-ornament-line:last-child{
+  background: linear-gradient(to left, transparent, var(--sakura));
+}
+
+.checkout-page .checkout-ornament-flower{
+  color: var(--sakura);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.checkout-page .checkout-title{
+  margin: 0;
+  font-family: var(--mincho);
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  margin-right: -0.25em;
+  color: var(--sumi);
+}
+
+.checkout-page .checkout-title-reading{
+  margin-top: 8px;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-size: 13px;
+  letter-spacing: 0.5em;
+  margin-right: -0.5em;
+  color: var(--sakura);
+}
+
+/* 進み具合（カート → お客様情報 → お支払い） */
+.checkout-page .checkout-steps{
   display: flex;
   justify-content: center;
-  align-items: center;
-  gap: 5px;
-
-  padding: 20px;
-  margin-bottom: 40px;
-
-  background: white;
-  border-radius: 20px;
-
-}
-.search-input{
-  width: 0;
-  opacity: 0;
+  gap: 8px;
+  margin: 28px 0 0;
   padding: 0;
-  border: none;
-
-  transition:0.3s;
-}
-.search-input.open{
-  width: 400px;
-  opacity:1;
-  padding: 10px 15px;
-  border-radius: 25px;
-  font-size: 15px;
-  border: 1px solid #ddd
+  list-style: none;
+  font-size: 13px;
+  color: var(--text-soft);
 }
 
-
-
-
-.selected-box{
-  padding: 5px 8px;
-  border: 1px solid #ddd;
-  border-radius: 25px;
-  background: white;
-  cursor: pointer;
-}
-
-.product-list{
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap:20px;
-  opacity: 0;
-  transform: translateY(25px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-  pointer-events: none;
-  }
-
- @media (max-width:600px){
-  .product-list{
-    display: grid;
-    grid-template-columns:1fr;
-    gap:20px;
-    opacity: 0;
-    transform: translateY(25px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
-    pointer-events: none;
-  }
- } 
-.product-list.show{
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  opacity: 1;
-  transform:translateY(0);
-  pointer-events: auto;
-}
-.search-area{
-  display:flex;
-  position: fixed;
+.checkout-page .checkout-steps li{
+  display: flex;
   align-items: center;
-  gap: 5px;
-  width: 1000px;
-  margin: 0 auto;
-  z-index: 10;
-  top:20px;
-  left:150px;
+  gap: 8px;
 }
 
-.search-button{
-  position: fixed;
-  top:20px;
-  right: 20px;
-  z-index: 10;
+.checkout-page .checkout-steps li + li::before{
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--line);
 }
 
-.product-detail{
-  opacity: 0;
-  transform: translateY(25px);
-  max-height: 0;
-  overflow: hidden;
-  transition: 
-    opacity 0.5s ease, 
-    transform 0.5s ease,
-    max-height 0.5s ease;
-  text-align: right;
-  font-size :15px;
-  color:rgb(46, 45, 45);
-  padding:7px;
-  max-width: 300px;
-  overflow-wrap: anywhere;
+.checkout-page .checkout-steps li.done{
+  color: var(--sakura-deep);
 }
 
-.product-detail.show{
-  opacity:1;
-  text-align: left;
-  transform: translateY(0);
-  max-height: 200px;
-  border: 1px solid #ddd;
-  border-radius : 10px;
-  font-size :15px;
-  color:rgb(46, 45, 45);
-  padding:7px;
-  max-width: 300px;
-  overflow-wrap: anywhere;
-
-}
-
-.product-image{
-  width: 200px;
-  height: 200px;
+.checkout-page .checkout-steps li.current{
+  color: var(--sumi);
+  font-weight: 600;
 }
 
 
-
-.favorites-button{
-  position:absolute;
-  top: 10px;
-  right: 10px;
-}
-.cart-button{ 
-  position: absolute;
-  top:35px;
-  right: 10px;
+/* ===== 空のとき ===== */
+.checkout-page .checkout-empty{
+  padding: 56px 24px;
+  text-align: center;
+  background: var(--sakura-pale);
+  border-radius: 24px;
+  color: var(--text-soft);
 }
 
-.image-area{
-  position: relative;
+.checkout-page .checkout-empty-link{
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 40px;
+  border: 1px solid var(--sakura);
+  border-radius: 999px;
+  color: var(--sakura-deep);
+  font-family: var(--mincho);
+  letter-spacing: 0.2em;
+  text-decoration: none;
+}
+
+
+/* ===== 2列レイアウト（左：入力 / 右：注文内容） ===== */
+.checkout-page .checkout-layout{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 820px){
+  .checkout-page .checkout-layout{
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* スマホでは注文内容を先に見せる */
+  .checkout-page .checkout-summary{
+    order: -1;
+    position: static;
+  }
+}
+
+.checkout-page .checkout-main{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+
+/* ===== 入力の枠 ===== */
+.checkout-page .checkout-section{
+  padding: 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 4px 18px rgba(58, 50, 54, 0.05);
+  animation: checkout-fade-up 0.6s ease both;
+}
+
+.checkout-page .checkout-section-title{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px;
+  font-family: var(--mincho);
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--sumi);
+}
+
+.checkout-page .checkout-section-number{
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sakura-pale);
+  color: var(--sakura-deep);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.checkout-page .checkout-fields{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 560px){
+  .checkout-page .checkout-section{
+    padding: 20px;
+  }
+
+  .checkout-page .checkout-fields{
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.checkout-page .checkout-field{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.checkout-page .checkout-field-wide{
+  grid-column: 1 / -1;
+}
+
+.checkout-page .checkout-field span{
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: var(--text-soft);
+}
+
+.checkout-page .checkout-field input{
   width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--sumi);
+  font-size: 16px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.checkout-page .checkout-field input::placeholder{
+  color: #c9bfc3;
+}
+
+.checkout-page .checkout-field input:focus{
+  outline: none;
+  border-color: var(--sakura);
+  box-shadow: 0 0 0 3px var(--sakura-pale);
+}
+
+/* お支払いに進んだあとは入力を固定する */
+.checkout-page .checkout-field input:read-only{
+  background: #faf6f7;
+  color: var(--text-soft);
+}
+
+.checkout-page .checkout-error{
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fdecea;
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.checkout-page .checkout-primary-button{
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+  padding: 15px;
+  border: none;
+  border-radius: 999px;
+  background: var(--sumi);
+  color: #fff;
+  font-family: var(--mincho);
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.checkout-page .checkout-primary-button:hover:not(:disabled){
+  background: #574b51;
+  box-shadow: 0 8px 20px rgba(58, 50, 54, 0.2);
+}
+
+.checkout-page .checkout-primary-button:disabled{
+  background: #a99ea3;
+  cursor: wait;
+}
+
+/* Stripe のカード入力 */
+.checkout-page .payment-form-label{
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--text-soft);
 }
 
 
+/* ===== 注文内容 ===== */
+.checkout-page .checkout-summary{
+  position: sticky;
+  top: 20px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 6px 24px rgba(58, 50, 54, 0.06);
+  animation: checkout-fade-up 0.6s ease 0.1s both;
+}
 
-.form-area {
+.checkout-page .checkout-summary-title{
+  margin: 0 0 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mincho);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--sumi);
+}
+
+.checkout-page .checkout-items{
   display: flex;
   flex-direction: column;
   gap: 14px;
-
-  max-width: 500px;
-  margin: 40px auto;
+  margin: 0 0 16px;
+  padding: 0 0 16px;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
 }
 
-.fullname,
-.mailaddress,
-.phonenumber,
-.address {
-  width: 100%;
-  height: 40px;
-  box-sizing: border-box;
-
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  font-size: 18px;
-}
-
-.creditnumber{
-
-}
-
-.totalcost {
+.checkout-page .checkout-item{
   display: flex;
-  flex-direction: column;
   align-items: center;
-
-  max-width: 500px;
-  margin: 30px auto;
-  padding-top: 20px;
-  border-top: 1px solid #ddd;
-  font-size: 26px;
+  gap: 12px;
 }
 
-.paybutton {
-  border: 1px solid #ddd;
-  padding: 7px;
-  border-radius: 100px;
-  background: rgb(241, 187, 9);
-  text-align: center;
-  font-size: 26px;
-  cursor: pointer;
-  margin:10px;
+.checkout-page .checkout-item-image-wrap{
+  position: relative;
+  flex: 0 0 56px;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  background: var(--sakura-pale);
+}
+
+.checkout-page .checkout-item-image{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* 画像の右上に数量のバッジ */
+.checkout-page .checkout-item-quantity{
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--sakura);
+  color: #fff;
+  font-size: 11px;
+}
+
+.checkout-page .checkout-item-info{
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.checkout-page .checkout-item-name{
+  font-family: var(--mincho);
+  font-size: 15px;
+  color: var(--sumi);
+}
+
+.checkout-page .checkout-item-unit{
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.checkout-page .checkout-item-subtotal{
+  flex: 0 0 auto;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.checkout-page .checkout-summary-row{
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+.checkout-page .checkout-summary-total{
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--sumi);
+}
+
+.checkout-page .checkout-summary-total span:last-child{
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.checkout-page .checkout-summary small{
+  margin-left: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-soft);
 }
 
 
+@keyframes checkout-fade-up{
+  from{
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
+@media (prefers-reduced-motion: reduce){
+  .checkout-page .checkout-header,
+  .checkout-page .checkout-section,
+  .checkout-page .checkout-summary{
+    animation: none;
+  }
+}

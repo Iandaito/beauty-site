@@ -48,18 +48,19 @@ function StripePaymentForm(){
     };
 
     return(
-        <form onSubmit={handleSubmit}>
-            <h2>クレジットカード情報</h2>
-            
+        <form className="payment-form" onSubmit={handleSubmit}>
+            <p className="payment-form-label">クレジットカード情報</p>
+
             <PaymentElement/>
                 {errorMessage &&(
-                    <p role="alert">{errorMessage}</p>
+                    <p className="checkout-error" role="alert">{errorMessage}</p>
                 )}
 
                 <button
                     type="submit"
+                    className="checkout-primary-button"
                     disabled={!stripe || !elements || isSubmitting}
-                    >{isSubmitting ? "決済処理..." :"決済確定"}</button>
+                    >{isSubmitting ? "決済処理中..." :"注文を確定する"}</button>
         </form>
     );
 }
