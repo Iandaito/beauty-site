@@ -407,10 +407,6 @@
 
 .home .item-stock{
   font-size: 13px;
-  color: var(--text-soft);
-}
-
-.home .item-stock.low{
   color: var(--sakura-deep);
 }
 

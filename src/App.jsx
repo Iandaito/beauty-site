@@ -191,7 +191,7 @@ return (
           )}
           <h3 className="item-name">{product.name}</h3>
           <p className="item-price">{product.price.toLocaleString()}<span>円</span></p>
-          <p className={`item-stock ${product.stock <= 3 ? "low" : ""}`}>残り{product.stock}個</p>
+          <p className="item-stock">残り{product.stock}個</p>
 
           <div className="item-actions">
             <button
