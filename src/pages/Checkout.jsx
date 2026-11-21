@@ -38,18 +38,42 @@ const createPayment = async () =>{
     setIsLoading(true);
 
     try{
+
+        const csrfResponse =
+      await fetch(
+        "http://localhost:8080/api/csrf",
+        {
+          credentials: "include"
+        }
+      );
+
+
+    if (!csrfResponse.ok) {
+      throw new Error(
+        "CSRFトークンを取得できませんでした"
+      );
+    }
+
+
+    const csrf =
+      await csrfResponse.json();
+
+
     const response = await fetch(
        "http://localhost:8080/api/payment/create",
        {
         method:"POST",
+        credentials:"include",
         headers:{
-            "Content-Type":"application/json"
+            "Content-Type":"application/json",
+            [csrf.headerName]:csrf.token
         },
         body: JSON.stringify({
             items: cart,
             email:mailaddress,
             address:address,
-            name:name
+            name:name,
+            phonenumber:phonenumber
         })
        }
     );

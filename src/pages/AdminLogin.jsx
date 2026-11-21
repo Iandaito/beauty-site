@@ -16,24 +16,6 @@ function AdminLogin() {
   const navigate = useNavigate();
 
 
-  // Cookieから指定した値を取得する
-  const getCookie = (name) => {
-
-    const cookies =
-      document.cookie.split("; ");
-
-    const cookie =
-      cookies.find(
-        (cookie) =>
-          cookie.startsWith(name + "=")
-      );
-
-    return cookie
-      ? decodeURIComponent(
-          cookie.split("=")[1]
-        )
-      : null;
-  };
 
 
   const login = async (event) => {
@@ -70,23 +52,7 @@ function AdminLogin() {
       );
 
 
-      // ② Cookieに保存されたXSRF-TOKENを取得
-      const csrfToken =
-        getCookie("XSRF-TOKEN");
 
-
-      console.log(
-        "CookieのCSRFトークン:",
-        csrfToken
-      );
-
-
-      if (!csrfToken) {
-
-        throw new Error(
-          "XSRF-TOKEN Cookieが取得できません"
-        );
-      }
 
 
       // ③ username/passwordを
@@ -106,7 +72,7 @@ function AdminLogin() {
       );
 
 
-      // ④ ログイン
+
       const response =
         await fetch(
           "http://localhost:8080/api/admin/login",
@@ -116,12 +82,10 @@ function AdminLogin() {
             credentials: "include",
 
             headers: {
-
               "Content-Type":
                 "application/x-www-form-urlencoded",
-
-              "X-XSRF-TOKEN":
-                csrfToken
+              [csrf.headerName]:
+                csrf.token
             },
 
             body: body

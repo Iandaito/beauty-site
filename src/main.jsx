@@ -15,7 +15,8 @@ import lotionImage from "./assets/lotion.jpg";
 import serumImage from "./assets/serum.jpg";
 import latexImage from "./assets/latex.jpg";
 import AdminLogin from "./pages/AdminLogin.jsx";
-
+import OrderDetail
+  from "./pages/OrderDetail.jsx";
 
 function Main(){
     const[cart,setCart]= useState([]);
@@ -128,6 +129,11 @@ function Main(){
                 <Route
                   path="/admin/login"
                   element={<AdminLogin/>}
+                  />
+
+                <Route
+                  path="/orders/:token"
+                  element={<OrderDetail />}
                   />
 
             </Routes>
