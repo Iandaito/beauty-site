@@ -1,0 +1,244 @@
+/*
+  決済結果ページ（PaymentResult.jsx）専用のスタイル。
+  クラス名はこのページ専用にし、.result-page で範囲を絞っています。
+  色はトップ・カート・チェックアウトと同じ桜色の配色です。
+*/
+.result-page{
+  --sakura: #d98ca0;
+  --sakura-deep: #c06f86;
+  --sakura-light: #f3d5dc;
+  --sakura-pale: #fbeff2;
+  --sumi: #3a3236;
+  --text-soft: #8a7f84;
+  --line: #eee4e6;
+  --danger: #c0392b;
+  --danger-pale: #fdecea;
+  --mincho: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+
+  /* #root が縦並びの flex なので、幅を指定しないと中身の幅まで縮んでしまう */
+  width: 100%;
+  min-height: 80vh;
+  display: grid;
+  place-items: center;
+  padding: 48px 20px;
+  box-sizing: border-box;
+  color: var(--sumi);
+}
+
+.result-page *,
+.result-page *::before,
+.result-page *::after{
+  box-sizing: border-box;
+}
+
+.result-page .result-card{
+  width: 100%;
+  max-width: 520px;
+  padding: 48px 36px 40px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: 0 12px 40px rgba(58, 50, 54, 0.08);
+  animation: result-fade-up 0.7s ease both;
+}
+
+@media (max-width: 480px){
+  .result-page .result-card{
+    padding: 40px 22px 32px;
+  }
+
+  /* 「ご注文ありがとうございます」が途中で折り返さない大きさにする */
+  .result-page .result-card .result-title{
+    font-size: 20px;
+    letter-spacing: 0.05em;
+  }
+}
+
+
+/* ===== アイコン ===== */
+.result-page .result-icon{
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  background: var(--sakura-pale);
+  color: var(--sakura-deep);
+}
+
+.result-page .result-card.succeeded .result-icon{
+  background: var(--sakura);
+  color: #fff;
+  box-shadow: 0 0 0 10px var(--sakura-pale);
+  animation: result-pop 0.5s ease 0.2s both;
+}
+
+.result-page .result-card.failed .result-icon{
+  background: var(--danger-pale);
+  color: var(--danger);
+}
+
+.result-page .result-spinner{
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--sakura-light);
+  border-top-color: var(--sakura-deep);
+  border-radius: 50%;
+  animation: result-spin 0.9s linear infinite;
+}
+
+
+/* ===== 文字 ===== */
+.result-page .result-reading{
+  margin: 0;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+  font-size: 13px;
+  letter-spacing: 0.5em;
+  margin-right: -0.5em;
+  color: var(--sakura);
+}
+
+.result-page .result-card.failed .result-reading{
+  color: var(--danger);
+}
+
+.result-page .result-title{
+  margin: 8px 0 0;
+  font-family: var(--mincho);
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  color: var(--sumi);
+}
+
+.result-page .result-description{
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-soft);
+}
+
+.result-page .result-message{
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--danger-pale);
+  color: var(--danger);
+  font-size: 14px;
+}
+
+
+/* ===== 金額 ===== */
+.result-page .result-amount{
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--sakura-pale);
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+.result-page .result-amount strong{
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--sumi);
+  font-variant-numeric: tabular-nums;
+}
+
+.result-page .result-amount small{
+  margin-left: 2px;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+
+/* ===== ボタン ===== */
+.result-page .result-actions{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.result-page .result-button{
+  display: block;
+  padding: 14px;
+  border: 1px solid var(--sakura);
+  border-radius: 999px;
+  color: var(--sakura-deep);
+  font-family: var(--mincho);
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.result-page .result-button:hover{
+  background: var(--sakura-pale);
+}
+
+.result-page .result-button.primary{
+  border-color: var(--sumi);
+  background: var(--sumi);
+  color: #fff;
+}
+
+.result-page .result-button.primary:hover{
+  background: #574b51;
+  box-shadow: 0 8px 20px rgba(58, 50, 54, 0.2);
+}
+
+.result-page .result-note{
+  margin: 20px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+
+/* ===== アニメーション ===== */
+@keyframes result-fade-up{
+  from{
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes result-pop{
+  from{
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to{
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes result-spin{
+  to{
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .result-page .result-card,
+  .result-page .result-card.succeeded .result-icon{
+    animation: none;
+  }
+
+  .result-page .result-spinner{
+    animation-duration: 2.5s;
+  }
+}
