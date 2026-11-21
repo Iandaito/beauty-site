@@ -15,7 +15,8 @@ import lotionImage from "./assets/lotion.jpg";
 import serumImage from "./assets/serum.jpg";
 import latexImage from "./assets/latex.jpg";
 import AdminLogin from "./pages/AdminLogin.jsx";
-
+import OrderDetail
+  from "./pages/OrderDetail.jsx";
 
 function Main(){
     const[cart,setCart]= useState([]);
@@ -54,8 +55,13 @@ function Main(){
               product.id === 1 ? "普通の化粧水よりも肌のコンディションを整えることを重視した化粧水":
               product.id === 2 ? "普通の美容液よりも肌のコンディションを整えることを重視した美容液":
               product.id === 3 ? "普通の美容液よりも肌のコンディションを整えることを重視した美容液":
-              null
+              null,
 
+            keywords:
+              product.id === 1 ? ["けしょうすい", "ローション", "lotion", "化粧品"]:
+              product.id === 2 ? ["びようえき", "セラム", "serum", "エッセンス", "化粧品"]:
+              product.id === 3 ? ["にゅうえき", "ミルク", "エマルジョン", "milk", "化粧品"]:
+              []
               
           }));
 
@@ -128,6 +134,11 @@ function Main(){
                 <Route
                   path="/admin/login"
                   element={<AdminLogin/>}
+                  />
+
+                <Route
+                  path="/orders/:token"
+                  element={<OrderDetail />}
                   />
 
             </Routes>

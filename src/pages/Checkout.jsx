@@ -1,10 +1,23 @@
 import "./Checkout.css";
 import {Link} from "react-router-dom"
-import {useState} from "react" 
+import {useState} from "react"
 import { stripePromise } from "../Stripe.js";
 import {Elements} from "@stripe/react-stripe-js";
 import StripePaymentForm from "./StripePaymentForm";
 
+
+// Stripe のカード入力欄をサイトの配色に合わせる
+const stripeAppearance = {
+    theme: "stripe",
+    variables: {
+        colorPrimary: "#c06f86",
+        colorText: "#3a3236",
+        colorTextSecondary: "#8a7f84",
+        colorDanger: "#c0392b",
+        borderRadius: "12px",
+        fontFamily: "system-ui, 'Segoe UI', sans-serif"
+    }
+};
 
 
     function Checkout({cart,products}){
@@ -15,41 +28,74 @@ const [address,setAddress] =useState("");
 const [phonenumber,setPhonenumber] = useState("");
 const [clientSecret,setClientSecret] =useState("");
 const [isLoading, setIsLoading] = useState(false);
+const [errorMessage, setErrorMessage] = useState("");
 
 
+// 商品情報が読み込まれている商品だけを表示・計算する
+const cartItems = cart
+    .map((item) => ({
+        item,
+        product: products.find((product) => product.id === item.id)
+    }))
+    .filter(({product}) => product);
 
-const total = cart.reduce((sum,item)=>{
-    const product= products.find(
-        (product)=> product.id === item.id);
-
-        if(!product)return sum;
+const total = cartItems.reduce((sum,{item,product})=>{
         return sum+product.price*item.quantity
     },0);
 
-const createPayment = async () =>{
+const totalQuantity = cartItems.reduce((sum,{item}) => sum + item.quantity, 0);
+
+const createPayment = async (event) =>{
+
+    event.preventDefault();
 
     if(isLoading) return;
 
     if(!name || !mailaddress || !address || !phonenumber){
-        alert("すべての項目を入力してください");
+        setErrorMessage("すべての項目を入力してください");
         return;
     }
 
     setIsLoading(true);
+    setErrorMessage("");
 
     try{
+
+        const csrfResponse =
+      await fetch(
+        "http://localhost:8080/api/csrf",
+        {
+          credentials: "include"
+        }
+      );
+
+
+    if (!csrfResponse.ok) {
+      throw new Error(
+        "CSRFトークンを取得できませんでした"
+      );
+    }
+
+
+    const csrf =
+      await csrfResponse.json();
+
+
     const response = await fetch(
        "http://localhost:8080/api/payment/create",
        {
         method:"POST",
+        credentials:"include",
         headers:{
-            "Content-Type":"application/json"
+            "Content-Type":"application/json",
+            [csrf.headerName]:csrf.token
         },
         body: JSON.stringify({
             items: cart,
             email:mailaddress,
             address:address,
-            name:name
+            name:name,
+            phonenumber:phonenumber
         })
        }
     );
@@ -68,105 +114,184 @@ const createPayment = async () =>{
     console.log("決済情報を習得しました");
 }catch(error){
     console.error("エラー：",error)
+    setErrorMessage("お支払いの準備に失敗しました。時間をおいてもう一度お試しください。");
 }finally{
     setIsLoading(false);
 }
 };
 
 
+    // カートが空のとき
+    if (cartItems.length === 0) {
+        return (
+            <div className="checkout-page">
+                <header className="checkout-header">
+                    <h1 className="checkout-title">ご購入手続き</h1>
+                </header>
+                <div className="checkout-empty">
+                    <p>カートに商品が入っていません。</p>
+                    <Link to="/" className="checkout-empty-link">商品を見る</Link>
+                </div>
+            </div>
+        );
+    }
+
+
     return(
-        <div>
-            <h1>購入内容確認</h1>
+        <div className="checkout-page">
 
-        <Link to="/cart">
-        🛒一覧へ戻る
-        </Link>
+            <header className="checkout-header">
+                <Link to="/cart" className="checkout-back">
+                    ← カートに戻る
+                </Link>
 
-        
+                <div className="checkout-ornament" aria-hidden="true">
+                    <span className="checkout-ornament-line"></span>
+                    <span className="checkout-ornament-flower">✿</span>
+                    <span className="checkout-ornament-line"></span>
+                </div>
+                <h1 className="checkout-title">ご購入手続き</h1>
+                <p className="checkout-title-reading">CHECKOUT</p>
 
-        <div className="form-area">
-
-            <p>Personal information</p>
-
-            <input
-                className="fullname"
-                type="text"
-                value={name}
-                placeholder="氏名"
-                onChange={(event)=>setName(event.target.value)}
-            />
-
-            <input
-                className="mailaddress"
-                type="email"
-                value={mailaddress}
-                placeholder="メールアドレス"
-                onChange={(event)=>setMailaddress(event.target.value)}
-            />
-
-            <input
-                className="phonenumber"
-                value={phonenumber}
-                type="tel"
-                autoComplete="tel"
-                placeholder="電話番号"
-                onChange={(event)=>setPhonenumber(event.target.value)}
-            />
-
-            <input
-                className="address"
-                type="text"
-                value={address}
-                placeholder="住所"
-                onChange={(event)=>setAddress(event.target.value)}
-
-            />
+                {/* 今どの段階かを表示する */}
+                <ol className="checkout-steps">
+                    <li className="done">カート</li>
+                    <li className={!clientSecret ? "current" : "done"}>お客様情報</li>
+                    <li className={clientSecret ? "current" : ""}>お支払い</li>
+                </ol>
+            </header>
 
 
+            <div className="checkout-layout">
+
+                <div className="checkout-main">
+
+                    <form className="checkout-section" onSubmit={createPayment}>
+                        <h2 className="checkout-section-title">
+                            <span className="checkout-section-number">1</span>
+                            お客様情報
+                        </h2>
+
+                        <div className="checkout-fields">
+                            <label className="checkout-field">
+                                <span>氏名</span>
+                                <input
+                                    type="text"
+                                    value={name}
+                                    placeholder="山田 花子"
+                                    autoComplete="name"
+                                    required
+                                    readOnly={Boolean(clientSecret)}
+                                    onChange={(event)=>setName(event.target.value)}
+                                />
+                            </label>
+
+                            <label className="checkout-field">
+                                <span>メールアドレス</span>
+                                <input
+                                    type="email"
+                                    value={mailaddress}
+                                    placeholder="example@mail.com"
+                                    autoComplete="email"
+                                    required
+                                    readOnly={Boolean(clientSecret)}
+                                    onChange={(event)=>setMailaddress(event.target.value)}
+                                />
+                            </label>
+
+                            <label className="checkout-field">
+                                <span>電話番号</span>
+                                <input
+                                    type="tel"
+                                    value={phonenumber}
+                                    placeholder="090-1234-5678"
+                                    autoComplete="tel"
+                                    required
+                                    readOnly={Boolean(clientSecret)}
+                                    onChange={(event)=>setPhonenumber(event.target.value)}
+                                />
+                            </label>
+
+                            <label className="checkout-field checkout-field-wide">
+                                <span>お届け先住所</span>
+                                <input
+                                    type="text"
+                                    value={address}
+                                    placeholder="東京都〇〇区〇〇 1-2-3"
+                                    autoComplete="street-address"
+                                    required
+                                    readOnly={Boolean(clientSecret)}
+                                    onChange={(event)=>setAddress(event.target.value)}
+                                />
+                            </label>
+                        </div>
+
+                        {errorMessage && (
+                            <p className="checkout-error" role="alert">{errorMessage}</p>
+                        )}
+
+                        {!clientSecret && (
+                            <button
+                                type="submit"
+                                className="checkout-primary-button"
+                                disabled={isLoading}
+                            >{isLoading ? "処理中..." : "お支払いへ進む"}</button>
+                        )}
+                    </form>
+
+
+                    {clientSecret && (
+                        <section className="checkout-section checkout-payment">
+                            <h2 className="checkout-section-title">
+                                <span className="checkout-section-number">2</span>
+                                お支払い
+                            </h2>
+
+                            <Elements
+                                stripe={stripePromise}
+                                options={{ clientSecret, appearance: stripeAppearance }}
+                            >
+                                <StripePaymentForm />
+                            </Elements>
+                        </section>
+                    )}
+                </div>
+
+
+                <aside className="checkout-summary">
+                    <h2 className="checkout-summary-title">ご注文内容</h2>
+
+                    <ul className="checkout-items">
+                        {cartItems.map(({item, product})=>(
+                            <li className="checkout-item" key={item.id}>
+                                <div className="checkout-item-image-wrap">
+                                    <img className="checkout-item-image" src={product.image} alt={product.name}/>
+                                    <span className="checkout-item-quantity">{item.quantity}</span>
+                                </div>
+                                <div className="checkout-item-info">
+                                    <p className="checkout-item-name">{product.name}</p>
+                                    <p className="checkout-item-unit">{product.price.toLocaleString()}円 × {item.quantity}</p>
+                                </div>
+                                <p className="checkout-item-subtotal">
+                                    {(product.price * item.quantity).toLocaleString()}円
+                                </p>
+                            </li>
+                        ))}
+                    </ul>
+
+                    <div className="checkout-summary-row">
+                        <span>商品点数</span>
+                        <span>{totalQuantity}点</span>
+                    </div>
+
+                    <div className="checkout-summary-row checkout-summary-total">
+                        <span>合計<small>（税込）</small></span>
+                        <span>{total.toLocaleString()}<small>円</small></span>
+                    </div>
+                </aside>
+
+            </div>
         </div>
-
-                    {cart.map((item)=>{
-                const product =products.find(
-                    (product)=> product.id === item.id
-                );
-
-                if(!product) return null;
-                return(
-
-
-
-        <div className="cartProduct-card"
-                 key={item.id}            
-            >
-            <img className="product-image" src={product.image}  alt={product.name}/>
-            <p>{product.name}</p>
-            <p>{product.price}円</p>
-            <p>×{item.quantity}</p>
-            <p>残り{product.stock}個</p>
-        </div>);})}
-
-        <div className="totalcost">
-            <p>合計金額：{total}円</p>
-           
-           {!clientSecret ?(
-            <button 
-            className="paybutton"
-            onClick={createPayment}
-            disabled={isLoading}
-            >{isLoading ?"処理中...":"支払いへ進む"}</button>
-           ) : (<Elements
-                    stripe={stripePromise}
-                    options={{ clientSecret}}
-                ><StripePaymentForm /></Elements>
-           )
-        }
-        </div>
-
-
-
-        </div>
-
-
     );
 }
 

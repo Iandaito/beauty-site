@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link,useNavigate } from "react-router-dom";
 import "./OrderHistory.css";
 
 function OrderHistory() {
@@ -8,40 +8,42 @@ function OrderHistory() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const navigate = useNavigate();
 
   useEffect(() => {
 
-    fetch("http://localhost:8080/api/orders")
+    fetch("http://localhost:8080/api/admin/orders", {
+      credentials: "include"
+    })
 
       .then((response) => {
 
+        if (response.status === 401 || response.status === 403) {
+          navigate("/admin/login", { replace: true });
+          return null;
+        }
+
         if (!response.ok) {
-          throw new Error(
-            "注文履歴を取得できませんでした"
-          );
+          throw new Error("注文履歴を取得できませんでした");
         }
 
         return response.json();
       })
 
       .then((data) => {
-        setOrders(data);
+        if (data) setOrders(data);
       })
 
       .catch((error) => {
-
         console.error(error);
-
-        setError(
-          "注文履歴の取得に失敗しました"
-        );
+        setError("注文履歴の取得に失敗しました");
       })
 
       .finally(() => {
         setIsLoading(false);
       });
 
-  }, []);
+  }, [navigate]);
 
 
   const formatStatus = (status) => {
