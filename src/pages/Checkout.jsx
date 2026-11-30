@@ -31,7 +31,7 @@ const [isLoading, setIsLoading] = useState(false);
 const [errorMessage, setErrorMessage] = useState("");
 
 
-// 商品情報が読み込まれている商品だけを表示・計算する
+
 const cartItems = cart
     .map((item) => ({
         item,
@@ -91,7 +91,10 @@ const createPayment = async (event) =>{
             [csrf.headerName]:csrf.token
         },
         body: JSON.stringify({
-            items: cart,
+            items: cartItems.map(({item}) =>({
+                id:item.id,
+                quantity: item.quantity
+            })),
             email:mailaddress,
             address:address,
             name:name,
@@ -100,6 +103,17 @@ const createPayment = async (event) =>{
        }
     );
     if (!response.ok){
+        if(response.status === 409){
+            const data = await response.json();
+            setErrorMessage(data.message);
+            return;
+        }
+        if(response.status === 429){
+            setErrorMessage("操作回数が多すぎます。しばらく経ってから再度ご利用ください");
+            return;
+        }
+
+
         const errorText = await response.text();
 
         console.error(

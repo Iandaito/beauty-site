@@ -18,12 +18,37 @@ import AdminLogin from "./pages/AdminLogin.jsx";
 import OrderDetail
   from "./pages/OrderDetail.jsx";
 
+  const CART_KEY = "konoha-cart";
+
+  function loadCart(){
+    try{
+      const saved =JSON.parse(localStorage.getItem(CART_KEY));
+      if(!Array.isArray(saved))return [];
+
+      return saved.filter((item)=>
+        Number.isInteger(item?.id)&&
+        Number.isInteger(item?.quantity)&&
+        item.quantity >= 1 &&
+        item.quantity <= 10
+      );
+    }catch{
+      return[];
+    }
+  }
+
 function Main(){
-    const[cart,setCart]= useState([]);
+    const[cart,setCart]= useState(loadCart);
     const[favorites,setFavorites]=useState([]);
     const[products,setProducts]=useState([]);
-
-
+ 
+    
+    useEffect(()=>{
+      try{
+        localStorage.setItem(CART_KEY,JSON.stringify(cart));
+      }catch(error){
+        console.error("カートを保存できませんでした",error);
+      }
+    },[cart]);
 
       useEffect(()=>{
       fetch("http://localhost:8080/api/products")
@@ -54,7 +79,7 @@ function Main(){
             description:
               product.id === 1 ? "普通の化粧水よりも肌のコンディションを整えることを重視した化粧水":
               product.id === 2 ? "普通の美容液よりも肌のコンディションを整えることを重視した美容液":
-              product.id === 3 ? "普通の美容液よりも肌のコンディションを整えることを重視した美容液":
+              product.id === 3 ? "普通の乳液よりも肌のコンディションを整えることを重視した乳液":
               null,
 
             keywords:

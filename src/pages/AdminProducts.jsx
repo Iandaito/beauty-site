@@ -17,6 +17,7 @@ function AdminProducts() {
     useState(true);
 
   const navigate = useNavigate();
+  
 
 
   useEffect(() => {
@@ -25,7 +26,7 @@ function AdminProducts() {
 
       try {
 
-        // ① 管理者としてログイン済みか確認
+
         const authResponse =
           await fetch(
             "http://localhost:8080/api/admin/me",
@@ -46,7 +47,6 @@ function AdminProducts() {
         }
 
 
-        // ② 商品情報取得
         const productResponse =
           await fetch(
             "http://localhost:8080/api/products",
@@ -77,7 +77,9 @@ function AdminProducts() {
 
         navigate(
           "/admin/login",
-          { replace: true }
+          { replace: true,
+            state: {from: "/admin/products"}
+           }
         );
 
 
@@ -137,7 +139,7 @@ function AdminProducts() {
 
       try {
 
-        // ③ CSRFトークン取得
+
         const csrfResponse =
           await fetch(
             "http://localhost:8080/api/csrf",
@@ -159,7 +161,7 @@ function AdminProducts() {
           await csrfResponse.json();
 
 
-        // ④ 商品更新
+
         const response =
           await fetch(
             `http://localhost:8080/api/admin/products/${product.id}`,
@@ -198,6 +200,10 @@ function AdminProducts() {
           return;
         }
 
+        if(response.status ===400){
+          setMessage("商品・価格（１円以上）・在庫（０以上）を確認してください")
+          return;
+        }
 
         if (!response.ok) {
 
@@ -221,7 +227,27 @@ function AdminProducts() {
         );
       }
     };
+  const logout = async () => {
+  try {
+    const csrfResponse = await fetch("http://localhost:8080/api/csrf", {
+      credentials: "include"
+    });
+    if (!csrfResponse.ok) throw new Error("CSRFトークンを取得できませんでした");
+    const csrf = await csrfResponse.json();
 
+    const response = await fetch("http://localhost:8080/api/admin/logout", {
+      method: "POST",
+      credentials: "include",
+      headers: { [csrf.headerName]: csrf.token }
+    });
+    if (!response.ok) throw new Error("ログアウトに失敗しました");
+
+    navigate("/admin/login", { replace: true });
+  } catch (error) {
+    console.error(error);
+    setMessage("ログアウトに失敗しました");
+  }
+};
 
   return (
 
@@ -231,6 +257,9 @@ function AdminProducts() {
         ホームへ戻る
       </Link>
 
+
+    <Link to="/orders">注文一覧</Link>
+    <button type="button" onClick={logout}>ログアウト</button>
 
       <h1>
         商品管理

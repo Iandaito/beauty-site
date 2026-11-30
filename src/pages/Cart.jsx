@@ -2,6 +2,7 @@ import "./Cart.css";
 import {Link} from "react-router-dom";
 import {useState} from "react"
 
+const MAX_QUANTITY = 10;
 
 
 
@@ -27,10 +28,11 @@ const [selectedProduct, setSelectedProduct] = useState(null)
                 item.id === productId
                     ?{
                         ...item,
-                        quantity:
+                        quantity:Math.max(1,
                         Math.min(product.stock,
-                        Math.max(1, item.quantity + amount)
-                        )
+                        MAX_QUANTITY,item.quantity + amount
+                        ))
+                    
                     }
                     :item
         ));
@@ -154,7 +156,7 @@ const toggleFavorites = (productId)=>{
                                 <button
                                     aria-label="1つ増やす"
                                     onClick={()=>changeQuantity(item.id,1)}
-                                    disabled={item.quantity >= product.stock}>
+                                    disabled={item.quantity >= Math.min(product.stock,MAX_QUANTITY)}>
                                     +
                                 </button>
                             </div>

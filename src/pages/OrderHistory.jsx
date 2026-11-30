@@ -19,7 +19,11 @@ function OrderHistory() {
       .then((response) => {
 
         if (response.status === 401 || response.status === 403) {
-          navigate("/admin/login", { replace: true });
+          navigate("/admin/login", {
+            replace: true,
+            state:{from:"/orders"}
+          });
+          
           return null;
         }
 

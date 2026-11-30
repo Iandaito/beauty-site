@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation,useNavigate } from "react-router-dom";
 
 
 function AdminLogin() {
@@ -14,6 +14,10 @@ function AdminLogin() {
     useState("");
 
   const navigate = useNavigate();
+
+  const location =useLocation();
+
+  const from = location.state?.from ?? "/admin/products";
 
 
 
@@ -98,6 +102,10 @@ function AdminLogin() {
         response.status
       );
 
+      if(response.status === 429){
+        setError("不正なログインを検出して為、このユーザからのアクセスをブロックいたしました。");
+        return;
+      }
 
       if (!response.ok) {
 
@@ -111,7 +119,7 @@ function AdminLogin() {
 
       // ⑤ ログイン成功
       navigate(
-        "/admin/products"
+        from,{ replace: true}
       );
 
 
