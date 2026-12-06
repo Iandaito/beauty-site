@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="木花 乳液のボトル">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fcf8f6"/>
+      <stop offset="1" stop-color="#f2e3e5"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="milk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e9dde0"/>
+      <stop offset="0.35" stop-color="#ffffff"/>
+      <stop offset="0.7" stop-color="#f6eef0"/>
+      <stop offset="1" stop-color="#dccdd1"/>
+    </linearGradient>
+    <linearGradient id="pump" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a2427"/>
+      <stop offset="0.4" stop-color="#5a4f54"/>
+      <stop offset="1" stop-color="#231e21"/>
+    </linearGradient>
+    <path id="petal" d="M0 0 C10 -18 34 -16 34 4 C34 18 22 28 10 30 L6 22 L0 28 C-8 18 -8 8 0 0 Z"/>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="400" cy="400" r="330" fill="url(#glow)"/>
+
+  <!-- 花びら -->
+  <g fill="#e8a3b5">
+    <use href="#petal" transform="translate(140 260) rotate(-10) scale(1.1)" opacity="0.45"/>
+    <use href="#petal" transform="translate(630 210) rotate(60) scale(1.3)" opacity="0.5"/>
+    <use href="#petal" transform="translate(650 580) rotate(140) scale(1.2)" opacity="0.45"/>
+    <use href="#petal" transform="translate(160 600) rotate(220) scale(1.4)" opacity="0.5"/>
+  </g>
+
+  <!-- 影 -->
+  <ellipse cx="400" cy="690" rx="170" ry="20" fill="#3a3236" opacity="0.1"/>
+
+  <!-- ボトル（乳白色） -->
+  <rect x="285" y="300" width="230" height="380" rx="64" fill="url(#milk)"/>
+  <rect x="285" y="300" width="230" height="380" rx="64" fill="none" stroke="#dcc6cc" stroke-width="2"/>
+  <rect x="310" y="340" width="16" height="300" rx="8" fill="#ffffff" opacity="0.9"/>
+
+  <!-- ポンプ -->
+  <rect x="350" y="258" width="100" height="50" rx="8" fill="url(#pump)"/>
+  <rect x="388" y="196" width="24" height="64" fill="url(#pump)"/>
+  <path d="M352 196 L476 196 Q500 196 500 182 L500 172 Q500 160 476 160 L352 160 Q340 160 340 172 L340 184 Q340 196 352 196 Z" fill="url(#pump)"/>
+  <rect x="470" y="168" width="70" height="18" rx="6" fill="url(#pump)"/>
+  <rect x="356" y="166" width="96" height="6" rx="3" fill="#ffffff" opacity="0.2"/>
+
+  <!-- ラベル -->
+  <rect x="330" y="430" width="140" height="160" rx="6" fill="#fbeff2"/>
+  <text x="400" y="486" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN',serif" font-size="34" fill="#3a3236" letter-spacing="6">木花</text>
+  <text x="400" y="510" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#c06f86" letter-spacing="4">KONOHA</text>
+  <line x1="370" y1="526" x2="430" y2="526" stroke="#e8a3b5" stroke-width="1"/>
+  <text x="400" y="556" text-anchor="middle" font-family="'Yu Mincho','Hiragino Mincho ProN',serif" font-size="17" fill="#3a3236" letter-spacing="3">乳液</text>
+  <text x="400" y="575" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#8a7f84" letter-spacing="3">EMULSION</text>
+</svg>

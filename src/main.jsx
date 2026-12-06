@@ -11,9 +11,9 @@ import './index.css';
 import OrderHistory from "./pages/OrderHistory.jsx";
 import AdminProducts from "./pages/AdminProducts.jsx";
 
-import lotionImage from "./assets/lotion.jpg";
-import serumImage from "./assets/serum.jpg";
-import latexImage from "./assets/latex.jpg";
+import lotionImage from "./assets/lotion.svg";
+import serumImage from "./assets/serum.svg";
+import emulsionImage from "./assets/emulsion.svg";
 import AdminLogin from "./pages/AdminLogin.jsx";
 import OrderDetail
   from "./pages/OrderDetail.jsx";
@@ -67,7 +67,7 @@ function Main(){
             image:
               product.id === 1 ? lotionImage:
               product.id === 2 ? serumImage:
-              product.id === 3 ? latexImage:
+              product.id === 3 ? emulsionImage:
               null,
 
             category:
