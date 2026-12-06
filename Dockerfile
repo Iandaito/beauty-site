@@ -1,21 +1,13 @@
-
-# Node.jsの実行環境
-FROM node:22-alpine
-
-# コンテナ内の作業ディレクトリ
+FROM node:22-alpine AS build
 WORKDIR /app
-
-# パッケージ管理ファイルをコピー
 COPY package*.json ./
-
-# ライブラリをインストール
 RUN npm ci
-
-# Reactのコードをコピー
 COPY . .
+ARG VITE_STRIPE_PUBLISHABLE_KEY
+ENV VITE_STRIPE_PUBLISHABLE_KEY=$VITE_STRIPE_PUBLISHABLE_KEY
+RUN npm run build
 
-# Viteの開発サーバー
-EXPOSE 5173
-
-# Reactを起動
-CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+FROM nginx:stable-alpine
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist /usr/share/nginx/html
+EXPOSE 80

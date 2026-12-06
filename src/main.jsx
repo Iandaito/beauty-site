@@ -180,3 +180,4 @@ function Main(){
     </StrictMode>
   );
 
+export default Main;

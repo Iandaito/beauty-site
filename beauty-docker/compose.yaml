@@ -28,6 +28,11 @@ services:
       DB_PASSWORD: ${POSTGRES_PASSWORD}
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY}
       STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      MAIL_USERNAME: ${MAIL_USERNAME:?未設定です}
+      MAIL_APP_PASSWORD: ${MAIL_APP_PASSWORD:?未設定です}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:?未設定です}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?未設定です}
+      TZ: Asia/Tokyo
     depends_on:
       db:
         condition: service_healthy
@@ -36,10 +41,10 @@ services:
     build:
       context: ..
       dockerfile: Dockerfile
+      args:
+        VITE_STRIPE_PUBLISHABLE_KEY: ${VITE_STRIPE_PUBLISHABLE_KEY:?未設定です}
     ports:
-      - "127.0.0.1:5173:5173"
-    environment:
-      VITE_STRIPE_PUBLISHABLE_KEY: pk_test_51UVZFiA9CCAfjqsSZOJcGD283q3dDNp6pyR7hvFPgqLLD0qQVG0GD5y57D5lPE74wpBwTH5P2c4zSc8ByC5c4NtU00bRGIHcSl
+      - "127.0.0.1:5173:80"
     depends_on:
       - backend
 
