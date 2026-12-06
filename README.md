@@ -1,5 +1,8 @@
 # 木花（このはな）｜化粧品ECサイト
 
+[![CI](https://github.com/Iandaito/beauty-site/actions/workflows/ci.yml/badge.svg)](https://github.com/Iandaito/beauty-site/actions/workflows/ci.yml)
+[![Backend CI](https://github.com/Iandaito/beauty-site-backend/actions/workflows/ci.yaml/badge.svg)](https://github.com/Iandaito/beauty-site-backend/actions/workflows/ci.yaml)
+
 React と Spring Boot で作った、化粧品のECサイトです。商品の検索から、カート、Stripe によるカード決済、注文確認メール、管理者による商品・注文管理までを実装しています。
 
 個人の学習・ポートフォリオ用の作品です。決済は Stripe のテスト環境で動作し、実際の販売や請求は行いません。
