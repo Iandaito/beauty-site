@@ -9,12 +9,14 @@ function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
   const submit = async (event) => {
     event.preventDefault();
     setError("");
+    setBusy(true);
     try {
       const response = await apiPostForm("/api/account/login", { email, password });
       if (response.status === 200) {
@@ -29,6 +31,8 @@ function Login() {
       }
     } catch {
       setError(NETWORK_ERROR);
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -43,6 +47,8 @@ function Login() {
         <input
           type="email"
           autoComplete="username"
+          required
+          aria-label="メールアドレス"
           placeholder="メールアドレス"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
@@ -50,11 +56,13 @@ function Login() {
         <input
           type="password"
           autoComplete="current-password"
+          required
+          aria-label="パスワード"
           placeholder="パスワード"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
         />
-        <button type="submit">ログイン</button>
+        <button type="submit" disabled={busy}>ログイン</button>
         {error && <p className="account-error">{error}</p>}
       </form>
       <p>

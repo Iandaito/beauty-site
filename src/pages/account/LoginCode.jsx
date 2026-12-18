@@ -1,6 +1,6 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import CodeForm from "../../components/CodeForm";
-import { hasPasswordStepDone } from "../../auth/loginStep";
+import { clearPasswordStepDone, hasPasswordStepDone, safeRedirect } from "../../auth/loginStep";
 import "./Account.css";
 
 function LoginCode() {
@@ -14,9 +14,10 @@ function LoginCode() {
         <CodeForm
           basePath="/api/account"
           loginPath="/login"
-          onDone={() =>
-            navigate(location.state?.from ?? "/mypage", { replace: true })
-          }
+          onDone={() => {
+            clearPasswordStepDone();
+            navigate(safeRedirect(location.state?.from), { replace: true });
+          }}
         />
       ) : (
         <div className="account-form">
