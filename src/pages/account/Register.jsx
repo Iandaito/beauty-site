@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { apiPost } from "../../api/client";
-import { NETWORK_ERROR, PASSWORD_HINT } from "../../account/messages";
+import { NETWORK_ERROR, PASSWORD_HINT, RATE_LIMITED } from "../../account/messages";
 import "./Account.css";
 
 const FIELDS = [
@@ -17,18 +17,23 @@ function Register() {
     email: "", password: "", name: "", address: "", phoneNumber: "",
   });
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
   const submit = async (event) => {
     event.preventDefault();
     setError("");
+    setBusy(true);
     try {
       const response = await apiPost("/api/account/register", values);
       if (response.status === 201) {
         navigate("/login", { state: { from: location.state?.from, registered: true } });
       } else if (response.status === 409) {
-        setError("メールアドレスは登録できません");
+        const body = await response.json().catch(() => null);
+        setError(body?.message ?? "このメールアドレスは登録できません");
+      } else if (response.status === 429) {
+        setError(RATE_LIMITED);
       } else if (response.status === 400) {
         const body = await response.json().catch(() => null);
         setError(body?.message ?? "入力内容を確認してください");
@@ -37,6 +42,8 @@ function Register() {
       }
     } catch {
       setError(NETWORK_ERROR);
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -62,7 +69,7 @@ function Register() {
             )}
           </label>
         ))}
-        <button type="submit">登録</button>
+        <button type="submit" disabled={busy}>登録</button>
         {error && <p className="account-error">{error}</p>}
       </form>
       <p>

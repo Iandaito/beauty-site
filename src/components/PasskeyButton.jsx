@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { NETWORK_ERROR } from "../account/messages";
+import { NETWORK_ERROR, RESTART_MESSAGE } from "../account/messages";
 import { isPasskeySupported, loginWithPasskey, registerPasskey } from "../auth/passkey";
 import "../pages/account/Account.css";
 
 const MESSAGES = {
   cancelled: "キャンセルしました",
   exists: "この端末のパスキーはすでに登録されています",
+  login: RESTART_MESSAGE,
   failed: "パスキーでログインできませんでした",
   error: NETWORK_ERROR,
 };

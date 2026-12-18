@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { apiPostForm } from "../../api/client";
-import { NETWORK_ERROR } from "../../account/messages";
+import { NETWORK_ERROR, RATE_LIMITED } from "../../account/messages";
 import { clearPasswordStepDone, markPasswordStepDone, safeRedirect } from "../../auth/loginStep";
 import PasskeyButton from "../../components/PasskeyButton";
 import "./Account.css";
@@ -27,7 +27,7 @@ function Login() {
       } else if (response.status === 401) {
         setError("メールアドレスかパスワードが違うか、一時的にログインできません");
       } else if (response.status === 429) {
-        setError("しばらく待ってから試してください");
+        setError(RATE_LIMITED);
       } else {
         setError(NETWORK_ERROR);
       }

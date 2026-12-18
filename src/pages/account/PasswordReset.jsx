@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { apiPost } from "../../api/client";
-import { NETWORK_ERROR, PASSWORD_HINT } from "../../account/messages";
+import { NETWORK_ERROR, PASSWORD_HINT, RATE_LIMITED, RESEND_HINT } from "../../account/messages";
+import { normalizeCode } from "../../account/normalizeCode";
 import "./Account.css";
 
 const DONE_NOTICE =
@@ -30,12 +31,13 @@ function PasswordReset() {
     try {
       const response = await apiPost("/api/account/password-reset", { email });
       if (response.status === 200) {
+        setCode("");
         const body = await response.json().catch(() => null);
         show(body?.message ?? "登録されていれば認証コードを送りました", false);
         return true;
       }
       if (response.status === 429) {
-        show("しばらく待ってから試してください", true);
+        show(RATE_LIMITED, true);
       } else if (response.status === 400) {
         show("メールアドレスを確認してください", true);
       } else {
@@ -78,7 +80,7 @@ function PasswordReset() {
         const body = await response.json().catch(() => null);
         show(body?.message ?? "入力内容を確認してください", true);
       } else if (response.status === 429) {
-        show("しばらく待ってから試してください", true);
+        show(RATE_LIMITED, true);
       } else {
         show(NETWORK_ERROR, true);
       }
@@ -128,11 +130,12 @@ function PasswordReset() {
             inputMode="numeric"
             autoComplete="one-time-code"
             maxLength={6}
+            pattern="\d{6}"
             required
             aria-label="6桁のコード"
             placeholder="6桁のコード"
             value={code}
-            onChange={(event) => setCode(event.target.value)}
+            onChange={(event) => setCode(normalizeCode(event.target.value))}
           />
           <label>
             新しいパスワード
@@ -164,6 +167,7 @@ function PasswordReset() {
           >
             コードを再送
           </button>
+          <p className="account-hint">{RESEND_HINT}</p>
           <button
             type="button"
             className="account-sub-button"

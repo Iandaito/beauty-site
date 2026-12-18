@@ -21,15 +21,17 @@ const defaultLabel = () => {
 
 const fetchOptions = async (url) => {
   const response = await apiPost(url);
-  if (response.status !== 200) return null;
-  return response.json();
+  if (response.status !== 200) return { status: response.status };
+  return { options: await response.json() };
 };
 
-// → "ok" | "cancelled" | "exists"（この端末に登録済み） | "error"
+const isSessionEnded = (status) => status === 401 || status === 403;
+
+// → "ok" | "cancelled" | "exists"（この端末に登録済み） | "login"（ログインが切れている） | "error"
 export async function registerPasskey(basePath, label = defaultLabel()) {
   try {
-    const options = await fetchOptions(`${basePath}/webauthn/register/options`);
-    if (!options) return "error";
+    const { options, status } = await fetchOptions(`${basePath}/webauthn/register/options`);
+    if (!options) return isSessionEnded(status) ? "login" : "error";
 
     let credential;
     try {
@@ -46,7 +48,8 @@ export async function registerPasskey(basePath, label = defaultLabel()) {
     const response = await apiPost(`${basePath}/webauthn/register`, {
       publicKey: { credential: credential.toJSON(), label },
     });
-    return response.status === 200 ? "ok" : "error";
+    if (response.status === 200) return "ok";
+    return isSessionEnded(response.status) ? "login" : "error";
   } catch {
     return "error";
   }
@@ -55,7 +58,7 @@ export async function registerPasskey(basePath, label = defaultLabel()) {
 // → "ok" | "cancelled" | "failed"（サーバーが 401） | "error"
 export async function loginWithPasskey(basePath) {
   try {
-    const options = await fetchOptions(`${basePath}/webauthn/authenticate/options`);
+    const { options } = await fetchOptions(`${basePath}/webauthn/authenticate/options`);
     if (!options) return "error";
 
     let credential;

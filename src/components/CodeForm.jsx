@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { apiPostForm, apiPost } from "../api/client";
-import { NETWORK_ERROR } from "../account/messages";
+import { NETWORK_ERROR, RESEND_HINT } from "../account/messages";
+import { normalizeCode } from "../account/normalizeCode";
+import RestartLogin from "./RestartLogin";
+
+// 1回のコードで試せる回数。超えるとサーバー側でパスワードの段階が破棄される。
+const MAX_ATTEMPTS = 5;
 
 // 6桁コードの入力と再送。会員と管理者で共用する（basePath と loginPath で切り替え）。
 function CodeForm({ basePath, loginPath, onDone }) {
@@ -10,7 +15,7 @@ function CodeForm({ basePath, loginPath, onDone }) {
   const [restart, setRestart] = useState(false);
   const [isError, setIsError] = useState(true);
   const [busy, setBusy] = useState(false);
-  const [resendRefused, setResendRefused] = useState(false);
+  const [failures, setFailures] = useState(0);
 
   const fail = (text) => {
     setIsError(true);
@@ -26,9 +31,10 @@ function CodeForm({ basePath, loginPath, onDone }) {
       if (response.status === 200) {
         onDone();
       } else if (response.status === 401) {
-        if (resendRefused) {
+        if (failures + 1 >= MAX_ATTEMPTS) {
           setRestart(true);
         } else {
+          setFailures(failures + 1);
           fail("認証コードが正しくないか、有効期限が切れています");
         }
       } else {
@@ -47,11 +53,11 @@ function CodeForm({ basePath, loginPath, onDone }) {
     try {
       const response = await apiPost(`${basePath}/login/code/resend`);
       if (response.status === 200) {
-        setResendRefused(false);
+        setFailures(0);
+        setToken("");
         setIsError(false);
         setMessage("コードを再送しました");
       } else if (response.status === 429) {
-        setResendRefused(true);
         fail("しばらく待ってから再送してください");
       } else if (response.status === 401) {
         setRestart(true);
@@ -66,12 +72,7 @@ function CodeForm({ basePath, loginPath, onDone }) {
   };
 
   if (restart) {
-    return (
-      <div className="account-form">
-        <p className="account-error">もう一度ログインしてください</p>
-        <Link to={loginPath}>ログイン画面へ</Link>
-      </div>
-    );
+    return <RestartLogin loginPath={loginPath} />;
   }
 
   return (
@@ -82,18 +83,18 @@ function CodeForm({ basePath, loginPath, onDone }) {
         inputMode="numeric"
         autoComplete="one-time-code"
         maxLength={6}
+        required
+        pattern="\d{6}"
         aria-label="6桁のコード"
         placeholder="6桁のコード"
         value={token}
-        onChange={(event) => setToken(event.target.value)}
+        onChange={(event) => setToken(normalizeCode(event.target.value))}
       />
       <button type="submit" disabled={busy}>確認</button>
       <button type="button" className="account-sub-button" onClick={resend} disabled={busy}>
         コードを再送
       </button>
-      <p className="account-hint">
-        コードが届かない場合は1分ほど待ってから再送してください
-      </p>
+      <p className="account-hint">{RESEND_HINT}</p>
       {message && (
         <p className={isError ? "account-error" : "account-notice"}>{message}</p>
       )}

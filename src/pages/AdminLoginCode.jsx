@@ -1,5 +1,6 @@
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import CodeForm from "../components/CodeForm";
+import RestartLogin from "../components/RestartLogin";
 import { clearPasswordStepDone, hasPasswordStepDone, safeRedirect } from "../auth/loginStep";
 import "./account/Account.css";
 
@@ -20,10 +21,7 @@ function AdminLoginCode() {
           }}
         />
       ) : (
-        <div className="account-form">
-          <p className="account-error">もう一度ログインしてください</p>
-          <Link to="/admin/login">ログイン画面へ</Link>
-        </div>
+        <RestartLogin loginPath="/admin/login" />
       )}
     </div>
   );

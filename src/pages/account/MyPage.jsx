@@ -20,12 +20,14 @@ function MyPage() {
       .then(async (response) => {
         if (response.status === 200) {
           setOrders(await response.json());
+        } else if (response.status === 401 || response.status === 403) {
+          navigate("/login", { replace: true, state: { from: "/mypage" } });
         } else {
           setError(NETWORK_ERROR);
         }
       })
       .catch(() => setError(NETWORK_ERROR));
-  }, [customer]);
+  }, [customer, navigate]);
 
   const logout = async () => {
     setError("");
