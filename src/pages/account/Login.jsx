@@ -43,6 +43,9 @@ function Login() {
       {location.state?.registered && (
         <p className="account-notice">登録しました。ログインしてください</p>
       )}
+      {location.state?.notice && (
+        <p className="account-notice">{location.state.notice}</p>
+      )}
       <form className="account-form" onSubmit={submit}>
         <input
           type="email"
@@ -65,6 +68,9 @@ function Login() {
         <button type="submit" disabled={busy}>ログイン</button>
         {error && <p className="account-error">{error}</p>}
       </form>
+      <p>
+        <Link to="/password-reset">パスワードを忘れた方</Link>
+      </p>
       <p>
         はじめての方は <Link to="/register" state={location.state}>会員登録</Link>
       </p>

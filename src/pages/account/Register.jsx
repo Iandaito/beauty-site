@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { apiPost } from "../../api/client";
-import { NETWORK_ERROR } from "../../components/CodeForm";
+import { NETWORK_ERROR, PASSWORD_HINT } from "../../components/CodeForm";
 import "./Account.css";
 
 const FIELDS = [
@@ -58,7 +58,7 @@ function Register() {
               }
             />
             {field.name === "password" && (
-              <span className="account-hint">8文字以上、72バイト以下</span>
+              <span className="account-hint">{PASSWORD_HINT}</span>
             )}
           </label>
         ))}
