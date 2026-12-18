@@ -2,9 +2,11 @@ import './App.css'
 import { useState } from "react";
 
 import { Link } from "react-router-dom";
+import { useCustomer } from "./auth/useCustomer";
 
 function App({cart,setCart, products,favorites,setFavorites}) {
 
+const { customer } = useCustomer();
 const [searchText, setSearchText] = useState("")
 const [selectedCategory, setSelectedCategory] = useState("すべて")
 const [sortType, setSortType ] = useState("標準")
@@ -102,6 +104,12 @@ return (
           <option value="安い順">安い順</option>
           <option value="高い順">高い順</option>
         </select>
+
+        <Link
+          to={customer ? "/mypage" : "/login"}
+          className="cart-link">
+          {customer ? "マイページ" : "ログイン"}
+        </Link>
 
         <Link
           to="/cart"
