@@ -12,9 +12,28 @@ React と Spring Boot で作った、化粧品のECサイトです。商品の�
 
 
 
+
+
+
+
+
+
+
+
+
+
 https://github.com/user-attachments/assets/cc7ef7b0-cf35-448e-94ea-dc73b60b1cd8
 
 <img width="1523" height="620" alt="美容サイト購入後のメール送信" src="https://github.com/user-attachments/assets/656d3c5f-a297-42af-9530-5f8355f9a413" />
+
+
+
+
+
+
+
+
+
 
 
 
