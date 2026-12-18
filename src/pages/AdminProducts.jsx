@@ -3,6 +3,7 @@ import {
   useNavigate,
   Link
 } from "react-router-dom";
+import PasskeyButton from "../components/PasskeyButton";
 
 
 function AdminProducts() {
@@ -260,6 +261,7 @@ function AdminProducts() {
 
     <Link to="/orders">注文一覧</Link>
     <button type="button" onClick={logout}>ログアウト</button>
+    <PasskeyButton mode="register" basePath="/api/admin" />
 
       <h1>
         商品管理

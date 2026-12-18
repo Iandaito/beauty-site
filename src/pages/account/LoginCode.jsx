@@ -10,12 +10,12 @@ function LoginCode() {
   return (
     <div className="account-page">
       <h1>認証コードの確認</h1>
-      {hasPasswordStepDone() ? (
+      {hasPasswordStepDone("/api/account") ? (
         <CodeForm
           basePath="/api/account"
           loginPath="/login"
           onDone={() => {
-            clearPasswordStepDone();
+            clearPasswordStepDone("/api/account");
             navigate(safeRedirect(location.state?.from), { replace: true });
           }}
         />

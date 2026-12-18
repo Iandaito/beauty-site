@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from "react-router-dom";
 import { apiGet, apiPost } from "../../api/client";
 import { NETWORK_ERROR } from "../../account/messages";
 import { useCustomer } from "../../auth/useCustomer";
+import PasskeyButton from "../../components/PasskeyButton";
 import "./Account.css";
 
 const STATUS = { PAID: "支払い済み", PENDING: "支払い待ち", FAILED: "決済失敗" };
@@ -70,6 +71,9 @@ function MyPage() {
           ))}
         </ul>
       )}
+
+      <h2>パスキー</h2>
+      <PasskeyButton mode="register" basePath="/api/account" />
 
       <button type="button" className="account-sub-button" onClick={logout}>
         ログアウト

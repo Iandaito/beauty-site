@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { apiPostForm } from "../../api/client";
 import { NETWORK_ERROR } from "../../account/messages";
-import { markPasswordStepDone } from "../../auth/loginStep";
+import { clearPasswordStepDone, markPasswordStepDone, safeRedirect } from "../../auth/loginStep";
+import PasskeyButton from "../../components/PasskeyButton";
 import "./Account.css";
 
 function Login() {
@@ -10,6 +11,7 @@ function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [passkeyBusy, setPasskeyBusy] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -20,7 +22,7 @@ function Login() {
     try {
       const response = await apiPostForm("/api/account/login", { email, password });
       if (response.status === 200) {
-        markPasswordStepDone();
+        markPasswordStepDone("/api/account");
         navigate("/login/code", { state: { from: location.state?.from } });
       } else if (response.status === 401) {
         setError("メールアドレスかパスワードが違うか、一時的にログインできません");
@@ -65,9 +67,19 @@ function Login() {
           value={password}
           onChange={(event) => setPassword(event.target.value)}
         />
-        <button type="submit" disabled={busy}>ログイン</button>
+        <button type="submit" disabled={busy || passkeyBusy}>ログイン</button>
         {error && <p className="account-error">{error}</p>}
       </form>
+      <PasskeyButton
+        mode="login"
+        basePath="/api/account"
+        disabled={busy}
+        onBusyChange={setPasskeyBusy}
+        onDone={() => {
+          clearPasswordStepDone("/api/account");
+          navigate(safeRedirect(location.state?.from), { replace: true });
+        }}
+      />
       <p>
         <Link to="/password-reset">パスワードを忘れた方</Link>
       </p>

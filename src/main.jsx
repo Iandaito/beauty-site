@@ -15,6 +15,7 @@ import lotionImage from "./assets/lotion.svg";
 import serumImage from "./assets/serum.svg";
 import emulsionImage from "./assets/emulsion.svg";
 import AdminLogin from "./pages/AdminLogin.jsx";
+import AdminLoginCode from "./pages/AdminLoginCode.jsx";
 import Login from "./pages/account/Login.jsx";
 import LoginCode from "./pages/account/LoginCode.jsx";
 import Register from "./pages/account/Register.jsx";
@@ -165,6 +166,7 @@ function Main(){
                   path="/admin/login"
                   element={<AdminLogin/>}
                   />
+                <Route path="/admin/login/code" element={<AdminLoginCode />} />
 
                 <Route path="/login" element={<Login />} />
                 <Route path="/login/code" element={<LoginCode />} />
