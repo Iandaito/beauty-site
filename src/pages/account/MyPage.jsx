@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { apiGet, apiPost } from "../../api/client";
-import { NETWORK_ERROR } from "../../components/CodeForm";
+import { NETWORK_ERROR } from "../../account/messages";
 import { useCustomer } from "../../auth/useCustomer";
 import "./Account.css";
 

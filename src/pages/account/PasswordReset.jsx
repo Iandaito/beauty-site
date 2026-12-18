@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { apiPost } from "../../api/client";
-import { NETWORK_ERROR, PASSWORD_HINT } from "../../components/CodeForm";
+import { NETWORK_ERROR, PASSWORD_HINT } from "../../account/messages";
 import "./Account.css";
 
 const DONE_NOTICE =

@@ -1,11 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { apiPostForm, apiPost } from "../api/client";
-
-export const NETWORK_ERROR =
-  "通信に失敗しました。時間をおいてもう一度お試しください";
-
-export const PASSWORD_HINT = "8文字以上、72バイト以下";
+import { NETWORK_ERROR } from "../account/messages";
 
 // 6桁コードの入力と再送。会員と管理者で共用する（basePath と loginPath で切り替え）。
 function CodeForm({ basePath, loginPath, onDone }) {

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { apiPost } from "../../api/client";
-import { NETWORK_ERROR, PASSWORD_HINT } from "../../components/CodeForm";
+import { NETWORK_ERROR, PASSWORD_HINT } from "../../account/messages";
 import "./Account.css";
 
 const FIELDS = [
@@ -26,7 +26,7 @@ function Register() {
     try {
       const response = await apiPost("/api/account/register", values);
       if (response.status === 201) {
-        navigate("/login", { state: { ...location.state, registered: true } });
+        navigate("/login", { state: { from: location.state?.from, registered: true } });
       } else if (response.status === 409) {
         setError("メールアドレスは登録できません");
       } else if (response.status === 400) {
@@ -66,7 +66,7 @@ function Register() {
         {error && <p className="account-error">{error}</p>}
       </form>
       <p>
-        登録済みの方は <Link to="/login" state={location.state}>ログイン</Link>
+        登録済みの方は <Link to="/login" state={{ from: location.state?.from }}>ログイン</Link>
       </p>
     </div>
   );

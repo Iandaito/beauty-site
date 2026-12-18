@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { apiPostForm } from "../../api/client";
-import { NETWORK_ERROR } from "../../components/CodeForm";
+import { NETWORK_ERROR } from "../../account/messages";
 import { markPasswordStepDone } from "../../auth/loginStep";
 import "./Account.css";
 
@@ -72,7 +72,7 @@ function Login() {
         <Link to="/password-reset">パスワードを忘れた方</Link>
       </p>
       <p>
-        はじめての方は <Link to="/register" state={location.state}>会員登録</Link>
+        はじめての方は <Link to="/register" state={{ from: location.state?.from }}>会員登録</Link>
       </p>
     </div>
   );
