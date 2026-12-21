@@ -1,184 +1,79 @@
 import { useState } from "react";
-import { useLocation,useNavigate } from "react-router-dom";
-
+import { useLocation, useNavigate } from "react-router-dom";
+import { apiPostForm } from "../api/client";
+import { NETWORK_ERROR } from "../account/messages";
+import { clearPasswordStepDone, markPasswordStepDone, safeRedirect } from "../auth/loginStep";
+import PasskeyButton from "../components/PasskeyButton";
+import "./account/Account.css";
 
 function AdminLogin() {
-
-  const [username, setUsername] =
-    useState("");
-
-  const [password, setPassword] =
-    useState("");
-
-  const [error, setError] =
-    useState("");
-
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [passkeyBusy, setPasskeyBusy] = useState(false);
   const navigate = useNavigate();
-
-  const location =useLocation();
-
-  const from = location.state?.from ?? "/admin/products";
-
-
-
+  const location = useLocation();
+  const from = location.state?.from;
 
   const login = async (event) => {
-
     event.preventDefault();
-
+    setError("");
+    setBusy(true);
     try {
-
-      // ① CSRFトークンを発行してもらう
-      const csrfResponse =
-        await fetch(
-          "http://localhost:8080/api/csrf",
-          {
-            credentials: "include"
-          }
-        );
-
-
-      if (!csrfResponse.ok) {
-
-        throw new Error(
-          "CSRFトークンの取得に失敗しました"
-        );
+      const response = await apiPostForm("/api/admin/login", { username, password });
+      if (response.status === 200) {
+        markPasswordStepDone("/api/admin");
+        navigate("/admin/login/code", { state: { from } });
+      } else if (response.status === 401) {
+        setError("ユーザー名かパスワードが違うか、一時的にログインできません");
+      } else if (response.status === 429) {
+        setError("しばらく待ってから試してください");
+      } else {
+        setError(NETWORK_ERROR);
       }
-
-
-      // レスポンス本文も読み込む
-      const csrf =
-        await csrfResponse.json();
-
-      console.log(
-        "csrf:",
-        csrf
-      );
-
-
-
-
-
-      // ③ username/passwordを
-      // フォーム形式に変換
-      const body =
-        new URLSearchParams();
-
-
-      body.append(
-        "username",
-        username
-      );
-
-      body.append(
-        "password",
-        password
-      );
-
-
-
-      const response =
-        await fetch(
-          "http://localhost:8080/api/admin/login",
-          {
-            method: "POST",
-
-            credentials: "include",
-
-            headers: {
-              "Content-Type":
-                "application/x-www-form-urlencoded",
-              [csrf.headerName]:
-                csrf.token
-            },
-
-            body: body
-          }
-        );
-
-
-      console.log(
-        "login status:",
-        response.status
-      );
-
-      if(response.status === 429){
-        setError("不正なログインを検出して為、このユーザからのアクセスをブロックいたしました。");
-        return;
-      }
-
-      if (!response.ok) {
-
-        setError(
-          "管理者IDまたはパスワードが違います"
-        );
-
-        return;
-      }
-
-
-      // ⑤ ログイン成功
-      navigate(
-        from,{ replace: true}
-      );
-
-
-    } catch (error) {
-
-      console.error(error);
-
-      setError(
-        "ログイン処理に失敗しました"
-      );
+    } catch {
+      setError(NETWORK_ERROR);
+    } finally {
+      setBusy(false);
     }
-
-    
   };
 
-
   return (
-    <div>
-
+    <div className="account-page">
       <h1>管理者ログイン</h1>
-
-
-      <form onSubmit={login}>
-
+      <form className="account-form" onSubmit={login}>
         <input
           type="text"
+          autoComplete="username"
+          required
+          aria-label="管理者ID"
           placeholder="管理者ID"
           value={username}
-          onChange={(event) =>
-            setUsername(
-              event.target.value
-            )
-          }
+          onChange={(event) => setUsername(event.target.value)}
         />
-
-
         <input
           type="password"
+          autoComplete="current-password"
+          required
+          aria-label="パスワード"
           placeholder="パスワード"
           value={password}
-          onChange={(event) =>
-            setPassword(
-              event.target.value
-            )
-          }
+          onChange={(event) => setPassword(event.target.value)}
         />
-
-
-        <button type="submit">
-          ログイン
-        </button>
-
+        <button type="submit" disabled={busy || passkeyBusy}>ログイン</button>
+        {error && <p className="account-error">{error}</p>}
       </form>
-
-
-      {error && (
-        <p>{error}</p>
-      )}
-
+      <PasskeyButton
+        mode="login"
+        basePath="/api/admin"
+        disabled={busy}
+        onBusyChange={setPasskeyBusy}
+        onDone={() => {
+          clearPasswordStepDone("/api/admin");
+          navigate(safeRedirect(from, "/admin/products"), { replace: true });
+        }}
+      />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import {useState} from "react"
 import { stripePromise } from "../Stripe.js";
 import {Elements} from "@stripe/react-stripe-js";
 import StripePaymentForm from "./StripePaymentForm";
+import { useCustomer } from "../auth/useCustomer";
 
 
 // Stripe のカード入力欄をサイトの配色に合わせる
@@ -29,6 +30,17 @@ const [phonenumber,setPhonenumber] = useState("");
 const [clientSecret,setClientSecret] =useState("");
 const [isLoading, setIsLoading] = useState(false);
 const [errorMessage, setErrorMessage] = useState("");
+const { customer } = useCustomer();
+const [prefilled, setPrefilled] = useState(false);
+
+// 会員情報が取れたら、空欄だけに入れる（先に入力された値は上書きしない）
+if (customer && !prefilled) {
+    setPrefilled(true);
+    if (!name) setName(customer.name ?? "");
+    if (!mailaddress) setMailaddress(customer.email ?? "");
+    if (!address) setAddress(customer.address ?? "");
+    if (!phonenumber) setPhonenumber(customer.phoneNumber ?? "");
+}
 
 
 

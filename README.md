@@ -3,7 +3,7 @@
 [![CI](https://github.com/Iandaito/beauty-site/actions/workflows/ci.yml/badge.svg)](https://github.com/Iandaito/beauty-site/actions/workflows/ci.yml)
 [![Backend CI](https://github.com/Iandaito/beauty-site-backend/actions/workflows/ci.yaml/badge.svg)](https://github.com/Iandaito/beauty-site-backend/actions/workflows/ci.yaml)
 
-React と Spring Boot で作った、化粧品のECサイトです。商品の検索から、カート、Stripe によるカード決済、注文確認メール、管理者による商品・注文管理までを実装しています。
+React と Spring Boot で作った、化粧品のECサイトです。商品の検索から、カート、Stripe によるカード決済、注文確認メール、会員登録とログイン（パスワード＋メールの6桁コード、パスキー）、管理者による商品・注文管理までを実装しています。
 
 個人の学習・ポートフォリオ用の作品です。決済は Stripe のテスト環境で動作し、実際の販売や請求は行いません。
 
@@ -51,13 +51,18 @@ https://github.com/user-attachments/assets/cc7ef7b0-cf35-448e-94ea-dc73b60b1cd8
 
 | 購入者 | 管理者 |
 |---|---|
-| 商品の検索・絞り込み | ログイン・ログアウト |
-| お気に入り | 商品名・価格・在庫の変更 |
-| カート（再読み込み後も保持） | 注文一覧の確認 |
-| カード決済（Stripe Elements） | |
+| 商品の検索・絞り込み | 2段階ログイン（パスワード＋メールの6桁コード）・ログアウト |
+| お気に入り | パスキーの登録とパスキーでのログイン |
+| カート（再読み込み後も保持） | 商品名・価格・在庫の変更 |
+| カード決済（Stripe Elements） | 注文一覧の確認 |
 | 注文確認メールと注文詳細ページ | |
+| 会員登録・2段階ログイン・パスワード再設定 | |
+| マイページ・パスキーの登録とログイン | |
+| ログイン中は決済画面にお客様情報を自動入力 | |
 
-会員登録は不要です。注文詳細は、メールに記載された推測しにくいURL（UUID）から確認できます。
+会員登録は任意で、ログインしなくてもこれまでどおりゲストとして購入できます。注文詳細は、メールに記載された推測しにくいURL（UUID）から確認できます。
+
+パスキーは、ブラウザが `PublicKeyCredential.parseCreationOptionsFromJSON` に対応している必要があります（最近の Chrome・Edge・Safari）。非対応のブラウザではパスキーのボタンを表示しません。また、パスキーは `localhost` に紐づいています。
 
 ## 使用技術
 
@@ -91,7 +96,7 @@ flowchart LR
 - **不正な操作への対策**：CSRF対策、管理APIの認可、入力検証、決済とログインの回数制限を入れています。
 - **カートの保持**：`localStorage` に商品IDと個数を保存し、読み込む際に形式を検証します。
 
-バックエンドの設計の詳細は、[バックエンドのREADME](https://github.com/Iandaito/beauty-site-backend#readme)に記載しています。
+ログインの仕組みとセキュリティ設計の詳細は、[バックエンドのREADME](https://github.com/Iandaito/beauty-site-backend#readme)と[学習メモ](https://github.com/Iandaito/beauty-site-backend/blob/main/docs/auth-notes.md)に記載しています。
 
 ## 画面
 
@@ -99,11 +104,17 @@ flowchart LR
 |---|---|
 | `/` | 商品一覧 |
 | `/cart` | カート |
-| `/checkout` | お客様情報の入力・支払い |
+| `/checkout` | お客様情報の入力・支払い（ログイン中は自動入力） |
 | `/payment-result` | 支払い結果 |
 | `/orders/:token` | 注文詳細 |
-| `/admin/login` | 管理者ログイン |
-| `/admin/products` | 商品管理（管理者のみ） |
+| `/login` | 会員ログイン（パスワード・パスキー） |
+| `/login/code` | 会員ログインのコード入力 |
+| `/register` | 会員登録 |
+| `/password-reset` | パスワード再設定 |
+| `/mypage` | マイページ（パスキーの登録） |
+| `/admin/login` | 管理者ログイン（パスワード・パスキー） |
+| `/admin/login/code` | 管理者ログインのコード入力 |
+| `/admin/products` | 商品管理・パスキーの登録（管理者のみ） |
 | `/orders` | 注文一覧（管理者のみ） |
 
 ## 起動方法
@@ -116,7 +127,7 @@ flowchart LR
    docker compose -f beauty-docker/compose.yaml up -d db
    ```
 
-2. [バックエンドのREADME](https://github.com/Iandaito/beauty-site-backend#readme)に従って、バックエンドを起動します。
+2. [バックエンドのREADME](https://github.com/Iandaito/beauty-site-backend#readme)に従って、バックエンドを起動します。管理者のログイン用コードを受け取るため、環境変数 `ADMIN_EMAIL` も設定します（詳細はバックエンドのREADME）。
 
 3. このリポジトリの直下に `.env` を作り、Stripe の公開可能キーを設定します。
 

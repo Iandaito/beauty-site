@@ -15,6 +15,12 @@ import lotionImage from "./assets/lotion.svg";
 import serumImage from "./assets/serum.svg";
 import emulsionImage from "./assets/emulsion.svg";
 import AdminLogin from "./pages/AdminLogin.jsx";
+import AdminLoginCode from "./pages/AdminLoginCode.jsx";
+import Login from "./pages/account/Login.jsx";
+import LoginCode from "./pages/account/LoginCode.jsx";
+import Register from "./pages/account/Register.jsx";
+import PasswordReset from "./pages/account/PasswordReset.jsx";
+import MyPage from "./pages/account/MyPage.jsx";
 import OrderDetail
   from "./pages/OrderDetail.jsx";
 
@@ -160,6 +166,13 @@ function Main(){
                   path="/admin/login"
                   element={<AdminLogin/>}
                   />
+                <Route path="/admin/login/code" element={<AdminLoginCode />} />
+
+                <Route path="/login" element={<Login />} />
+                <Route path="/login/code" element={<LoginCode />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/password-reset" element={<PasswordReset />} />
+                <Route path="/mypage" element={<MyPage />} />
 
                 <Route
                   path="/orders/:token"

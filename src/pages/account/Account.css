@@ -1,0 +1,93 @@
+.account-page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.account-home-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  text-decoration: none;
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.account-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.account-form input {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.account-form button,
+.account-page > button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 999px;
+  background: #3a3236;
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.account-form button:hover,
+.account-page > button:hover {
+  background: #574b51;
+}
+
+.account-form .account-sub-button,
+.account-page > .account-sub-button {
+  background: #fff;
+  color: #3a3236;
+  border: 1px solid #ddd;
+}
+
+.account-hint {
+  margin: 0;
+  font-size: 12px;
+  color: #8a7f84;
+}
+
+.account-error {
+  margin: 0;
+  color: #c0392b;
+}
+
+.account-notice {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #e6f7ea;
+}
+
+.account-info {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 16px;
+}
+
+.account-info dt {
+  font-size: 14px;
+  color: #8a7f84;
+}
+
+.account-info dd {
+  margin: 0;
+}
+
+.account-orders {
+  padding-left: 20px;
+  margin-bottom: 24px;
+}
